@@ -75,20 +75,29 @@ func (r *variableRepository) Create(ctx context.Context, variable *model.Variabl
 
 // SetName updates the name of an existing variable in the database.
 func (r *variableRepository) SetName(ctx context.Context, variableID id.ID, name string) error {
-	_, err := gorm.G[model.Variable](r.DB).Where("id = ?", variableID).Update(ctx, "name", name)
+	affected, err := gorm.G[model.Variable](r.DB).Where("id = ?", variableID).Update(ctx, "name", name)
 	if err != nil {
 		if errors.Is(err, gorm.ErrDuplicatedKey) {
 			return ErrVariableNameAlreadyExists
 		}
 		return err
 	}
+	if affected == 0 {
+		return ErrVariableNotFound
+	}
 	return nil
 }
 
 // Delete deletes a variable from the database by its ID.
 func (r *variableRepository) Delete(ctx context.Context, variableID id.ID) error {
-	_, err := gorm.G[model.Variable](r.DB).Where("id = ?", variableID).Delete(ctx)
-	return err
+	affected, err := gorm.G[model.Variable](r.DB).Where("id = ?", variableID).Delete(ctx)
+	if err != nil {
+		return err
+	}
+	if affected == 0 {
+		return ErrVariableNotFound
+	}
+	return nil
 }
 
 // GetByID retrieves a variable from the database by its ID, including its tags.

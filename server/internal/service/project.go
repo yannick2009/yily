@@ -103,16 +103,16 @@ func (s *projectService) SetName(ctx context.Context, projectID id.ID, name stri
 		return err
 	}
 
-	oldName := ""
-	if project, err := s.projectRepository.GetByID(ctx, projectID); err == nil {
-		oldName = project.Name
+	project, err := s.projectRepository.GetByID(ctx, projectID)
+	if err != nil {
+		return err
 	}
 	if err := s.projectRepository.SetName(ctx, projectID, name); err != nil {
 		return err
 	}
 	var metadata map[string]string
-	if oldName != "" && oldName != name {
-		metadata = map[string]string{"old_name": oldName, "new_name": name}
+	if project.Name != name {
+		metadata = map[string]string{"old_name": project.Name, "new_name": name}
 	}
 	_ = s.audit.Record(ctx, types.ActionUpdated, types.ResourceProject, projectID, name, metadata)
 	return nil
