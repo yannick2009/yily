@@ -40,14 +40,26 @@ func (r *projectRepository) Create(ctx context.Context, project *model.Project) 
 
 // SetName updates the name of an existing project in the database.
 func (r *projectRepository) SetName(ctx context.Context, projectID id.ID, name string) error {
-	_, err := gorm.G[model.Project](r.DB).Where("id = ?", projectID).Update(ctx, "name", name)
-	return err
+	affected, err := gorm.G[model.Project](r.DB).Where("id = ?", projectID).Update(ctx, "name", name)
+	if err != nil {
+		return err
+	}
+	if affected == 0 {
+		return ErrProjectNotFound
+	}
+	return nil
 }
 
 // Delete deletes a project from the database by its ID.
 func (r *projectRepository) Delete(ctx context.Context, projectID id.ID) error {
-	_, err := gorm.G[model.Project](r.DB).Where("id = ?", projectID).Delete(ctx)
-	return err
+	affected, err := gorm.G[model.Project](r.DB).Where("id = ?", projectID).Delete(ctx)
+	if err != nil {
+		return err
+	}
+	if affected == 0 {
+		return ErrProjectNotFound
+	}
+	return nil
 }
 
 // GetByID retrieves a project from the database by its ID.

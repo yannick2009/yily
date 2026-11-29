@@ -137,16 +137,16 @@ func (s *environmentService) SetName(ctx context.Context, environmentID id.ID, n
 		return err
 	}
 
-	oldName := ""
-	if environment, err := s.environmentRepository.GetByID(ctx, environmentID); err == nil {
-		oldName = environment.Name
+	environment, err := s.environmentRepository.GetByID(ctx, environmentID)
+	if err != nil {
+		return err
 	}
 	if err := s.environmentRepository.SetName(ctx, environmentID, name); err != nil {
 		return err
 	}
 	var metadata map[string]string
-	if oldName != "" && oldName != name {
-		metadata = map[string]string{"old_name": oldName, "new_name": name}
+	if environment.Name != name {
+		metadata = map[string]string{"old_name": environment.Name, "new_name": name}
 	}
 	_ = s.audit.Record(ctx, types.ActionUpdated, types.ResourceEnvironment, environmentID, name, metadata)
 	return nil
