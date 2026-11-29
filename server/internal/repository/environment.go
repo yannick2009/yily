@@ -41,20 +41,38 @@ func (r *environmentRepository) Create(ctx context.Context, environment *model.E
 
 // SetName updates the name of an existing environment in the database.
 func (r *environmentRepository) SetName(ctx context.Context, environmentID id.ID, name string) error {
-	_, err := gorm.G[model.Environment](r.DB).Where("id = ?", environmentID).Update(ctx, "name", name)
-	return err
+	affected, err := gorm.G[model.Environment](r.DB).Where("id = ?", environmentID).Update(ctx, "name", name)
+	if err != nil {
+		return err
+	}
+	if affected == 0 {
+		return ErrEnvironmentNotFound
+	}
+	return nil
 }
 
 // SetDescription updates the description of an existing environment in the database.
 func (r *environmentRepository) SetDescription(ctx context.Context, environmentID id.ID, description string) error {
-	_, err := gorm.G[model.Environment](r.DB).Where("id = ?", environmentID).Update(ctx, "description", description)
-	return err
+	affected, err := gorm.G[model.Environment](r.DB).Where("id = ?", environmentID).Update(ctx, "description", description)
+	if err != nil {
+		return err
+	}
+	if affected == 0 {
+		return ErrEnvironmentNotFound
+	}
+	return nil
 }
 
 // Delete deletes an environment from the database by its ID.
 func (r *environmentRepository) Delete(ctx context.Context, environmentID id.ID) error {
-	_, err := gorm.G[model.Environment](r.DB).Where("id = ?", environmentID).Delete(ctx)
-	return err
+	affected, err := gorm.G[model.Environment](r.DB).Where("id = ?", environmentID).Delete(ctx)
+	if err != nil {
+		return err
+	}
+	if affected == 0 {
+		return ErrEnvironmentNotFound
+	}
+	return nil
 }
 
 // GetByID retrieves an environment from the database by its ID.

@@ -144,16 +144,16 @@ func (s *variableService) SetName(ctx context.Context, variableID id.ID, name st
 		return err
 	}
 
-	oldName := ""
-	if variable, err := s.variableRepository.GetByID(ctx, variableID); err == nil {
-		oldName = variable.Name
+	variable, err := s.variableRepository.GetByID(ctx, variableID)
+	if err != nil {
+		return err
 	}
 	if err := s.variableRepository.SetName(ctx, variableID, normalized); err != nil {
 		return err
 	}
 	var metadata map[string]string
-	if oldName != "" && oldName != normalized {
-		metadata = map[string]string{"old_name": oldName, "new_name": normalized}
+	if variable.Name != normalized {
+		metadata = map[string]string{"old_name": variable.Name, "new_name": normalized}
 	}
 	_ = s.audit.Record(ctx, types.ActionUpdated, types.ResourceVariable, variableID, normalized, metadata)
 	return nil
