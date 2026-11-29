@@ -20,9 +20,10 @@ const (
 )
 
 var (
-	ErrInvalidKeyLength = errors.New("master key must be exactly 32 bytes")
-	ErrMalformedPayload = errors.New("malformed encrypted payload")
-	ErrDecryptionFailed = errors.New("decryption failed: invalid ciphertext or authentication tag")
+	ErrInvalidKeyLength   = errors.New("master key must be exactly 32 bytes")
+	ErrMalformedPayload   = errors.New("malformed encrypted payload")
+	ErrUnsupportedVersion = errors.New("unsupported encryption envelope version")
+	ErrDecryptionFailed   = errors.New("decryption failed: invalid ciphertext or authentication tag")
 )
 
 // Encrypt encrypts a variable value using AES-256-GCM and returns a versioned envelope.
@@ -80,7 +81,7 @@ func DecryptWithAAD(payload string, masterKey, aad []byte) (string, error) {
 	}
 
 	if parts[0] != versionPrefix {
-		return "", ErrMalformedPayload
+		return "", fmt.Errorf("%w: %q", ErrUnsupportedVersion, parts[0])
 	}
 
 	nonce, err := base64.StdEncoding.DecodeString(parts[1])
