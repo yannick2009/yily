@@ -88,7 +88,7 @@ Tests are part of the review: a bug fix or a feature comes with the test that pr
 
 ### Test file layout
 
-- Put tests next to the code in `<file>_test.go`, using the same package (`package repository`) so they can exercise unexported helpers. Use an external `<pkg>_test` package only when you intentionally test the public API from the outside.
+- Put tests next to the code in `<file>_test.go`. Tests that use `internal/testutil` must use an external package (`package repository_test`, `package service_test`, …): `testutil` imports `service` and `repository`, so an internal test package importing it would fail with `import cycle not allowed in test`. Internal tests (`package repository`) remain fine for unexported helpers as long as they do not import `testutil`.
 - Name tests `Test_<Subject>_<Behavior>` (for example `Test_GeneratePAT` or `Test_VariableService_Create_PreservesWhitespace`). Use `t.Run` subtests for table-driven cases.
 - Prefer `require` from `testify` when a failure makes the rest of the test meaningless, and `assert` for independent checks.
 
@@ -97,7 +97,7 @@ Tests are part of the review: a bug fix or a feature comes with the test that pr
 Use `testutil.NewDB(t)` instead of opening a database yourself:
 
 ```go
-package repository
+package repository_test
 
 import (
 	"context"
@@ -105,6 +105,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 	"github.com/yannick2009/yily/internal/domain/model"
+	"github.com/yannick2009/yily/internal/repository"
 	"github.com/yannick2009/yily/internal/testutil"
 )
 
@@ -112,7 +113,7 @@ func Test_UserRepository_Create(t *testing.T) {
 	t.Parallel()
 
 	db := testutil.NewDB(t)
-	repo := NewUserRepository(db)
+	repo := repository.NewUserRepository(db)
 
 	user := &model.User{Name: "Admin", Email: "admin@example.com", PasswordHash: "hash"}
 	require.NoError(t, repo.Create(context.Background(), user))
@@ -125,9 +126,26 @@ func Test_UserRepository_Create(t *testing.T) {
 
 `NewDB(t)` returns an isolated in-memory SQLite database migrated with the production schema, with foreign keys enabled and `TranslateError` on; it registers a `t.Cleanup` that closes the connection. Each call gets its own database, so `t.Parallel()` is safe. Never read or write `instance/database.db` from a test.
 
+### Clock, audit and fixtures
+
+Three helpers cover the common test doubles:
+
+- `testutil.NewFakeClock(start)` — thread-safe clock with `Now()` and `Advance(d)`. Pass `clock.Now` to `service.AuthConfig.NowFunc`, then advance time instead of sleeping.
+- `testutil.NewRecordingAudit()` — in-memory `service.AuditService`. Pass it to any service constructor, run the code under test, then assert on `audit.Events()`. Each event includes the actor resolved from the context (use `authctx.WithAuthenticatedIdentity` or `WithAuthenticatedPAT` to set it), the action, the resource and the JSON metadata.
+- `testutil.NewFixtures(t, db)` — persists a valid graph through the real repositories: `User()`, `Project()` (with its `default` environment), `Environment()`, `Variable()` (the first version is encrypted with `Fixtures.MasterKey`), `Version()` and `Tag()`. Pass `fx.MasterKey` to services that encrypt or decrypt values.
+
+An audit assertion looks like this:
+
+```go
+events := audit.Events()
+require.Len(t, events, 1)
+require.Equal(t, string(types.ActionCreated), events[0].Action)
+require.Equal(t, user.ID, events[0].ActorID)
+```
+
 ### Rules
 
-- Do not add a mocking framework. Exercise real repositories against SQLite; hand-write small fakes for time and audit when a test needs them.
+- Do not add a mocking framework. Exercise real repositories against SQLite; use the provided `testutil.FakeClock` and `testutil.RecordingAudit` for time and audit.
 - Tests must be deterministic: no `time.Sleep`, no network, no fixed ports. Use `t.TempDir()` for files and a bounded retry loop (deadline + backoff) when waiting for a condition.
 - Tests must leave the working tree clean: no database files, exports or temporary artifacts outside `t.TempDir()`.
 - Close what you open and register cleanup with `t.Cleanup`. Test helpers take `t *testing.T`, call `t.Helper()`, and use `t.Fatalf` instead of `panic`.
@@ -136,7 +154,7 @@ func Test_UserRepository_Create(t *testing.T) {
 ### Running tests
 
 ```bash
-just test                                                              # full suite, -race + coverage
+just test                                                              # full suite + coverage + per-function summary
 cd server && go test -race ./internal/crypto                           # one package
 cd server && go test -race ./internal/crypto -run Test_GeneratePAT -v  # one test
 ```
