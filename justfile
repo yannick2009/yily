@@ -20,9 +20,10 @@ lint:
     (cd client && npx vp check --fix) && \
     (cd server && go fmt ./... && golangci-lint run ./... && go tool nilaway ./...)
 
-# format and check the server code
+# run the server test suite with coverage and a per-function summary
 test:
-    (cd server && mkdir -p coverage && go test ./... -race -coverprofile=coverage/coverage.out -covermode=atomic && go tool cover -html=coverage/coverage.out -o coverage/coverage.html)
+    (cd server && mkdir -p coverage && go test -race -count=1 -shuffle=on ./... -coverprofile=coverage/coverage.out -covermode=atomic)
+    (cd server && go tool cover -func=coverage/coverage.out && go tool cover -html=coverage/coverage.out -o coverage/coverage.html)
 
 # check formatting and lint without modifying files
 check: lint test
