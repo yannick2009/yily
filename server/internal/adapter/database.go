@@ -34,22 +34,28 @@ func NewDB() *gorm.DB {
 	}
 
 	// Migrate the schema
-	err = db.AutoMigrate(
-		&model.User{},                // Migrate the User model
-		&model.Session{},             // Migrate the Session model
-		&model.PersonalAccessToken{}, // Migrate the PersonalAccessToken model
-		&model.Project{},             // Migrate the Project model
-		&model.Environment{},         // Migrate the Environment model
-		&model.Variable{},            // Migrate the Variable model
-		&model.VariableVersion{},     // Migrate the VariableVersion model
-		&model.Tag{},                 // Migrate the Tag model
-		&model.AuditEvent{},          // Migrate the AuditEvent model
-	)
-	if err != nil {
+	if err := Migrate(db); err != nil {
 		panic("failed to migrate database schema")
 	}
 
 	return db
+}
+
+// Migrate creates or updates the database schema for every persisted model.
+// It is the single source of truth shared by the production database and the
+// test harness, so keep the list in sync with any new domain model.
+func Migrate(db *gorm.DB) error {
+	return db.AutoMigrate(
+		&model.User{},
+		&model.Session{},
+		&model.PersonalAccessToken{},
+		&model.Project{},
+		&model.Environment{},
+		&model.Variable{},
+		&model.VariableVersion{},
+		&model.Tag{},
+		&model.AuditEvent{},
+	)
 }
 
 // ensureDBFile ensures the database file exists with 0600 permissions.
