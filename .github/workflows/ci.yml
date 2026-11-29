@@ -23,10 +23,16 @@ jobs:
             experimental-features = nix-command flakes
 
       - name: Lint
-        run: nix develop --command just check
+        run: nix develop --command just lint
 
       - name: Test
         run: nix develop --command just test
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage
+          path: server/coverage/coverage.out
 
       - name: Build release assets
         run: nix build .#release-assets

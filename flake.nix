@@ -145,7 +145,7 @@
           version = version;
           src = serverSrc;
           # Update after changing server/go.mod or go.sum.
-          vendorHash = "sha256-IbdinL8ZVk3szK6na9SBEYR1/8ncz+MLQPgRzLi/dEw=";
+          vendorHash = "sha256-GNbMXUzzn12nGj27SCR0KTJ4jr4PXrXxp17rZ7O/eD8=";
           env.CGO_ENABLED = 0;
           ldflags = versionLdflags;
         };
