@@ -121,7 +121,10 @@ func Test_Decrypt(t *testing.T) {
 	truncatedTag := bytes.Clone(successCiphertext[:len(successCiphertext)-1]) // drop the last byte of the tag
 	appendedBytes := append(bytes.Clone(successCiphertext), 0x00)             // add an extra trailing byte
 
-	v2Payload := "v2" + strings.TrimPrefix(successPayload, versionPrefix) // same envelope, unsupported version
+	v2Payload := "v2" + strings.TrimPrefix(successPayload, versionPrefix)      // same envelope, unsupported version
+	emptyPrefixPayload := strings.TrimPrefix(successPayload, versionPrefix)    // leading ':' — empty version prefix
+	xv1Payload := "xv1" + strings.TrimPrefix(successPayload, versionPrefix)    // corrupted prefix
+	v1UpperPayload := "V1" + strings.TrimPrefix(successPayload, versionPrefix) // wrong case
 
 	tests := []struct {
 		name       string
@@ -209,7 +212,31 @@ func Test_Decrypt(t *testing.T) {
 			masterKey:  successMasterKey,
 			variableID: successID,
 			version:    1,
-			Err:        ErrMalformedPayload,
+			Err:        ErrUnsupportedVersion,
+		},
+		{
+			name:       "empty version prefix",
+			payload:    emptyPrefixPayload,
+			masterKey:  successMasterKey,
+			variableID: successID,
+			version:    1,
+			Err:        ErrUnsupportedVersion,
+		},
+		{
+			name:       "corrupted version prefix",
+			payload:    xv1Payload,
+			masterKey:  successMasterKey,
+			variableID: successID,
+			version:    1,
+			Err:        ErrUnsupportedVersion,
+		},
+		{
+			name:       "wrong-case version prefix",
+			payload:    v1UpperPayload,
+			masterKey:  successMasterKey,
+			variableID: successID,
+			version:    1,
+			Err:        ErrUnsupportedVersion,
 		},
 		{
 			name:       "invalid nonce base64",
@@ -428,4 +455,33 @@ func flipBit(b []byte) []byte {
 	out := bytes.Clone(b)
 	out[0] ^= 0x01
 	return out
+}
+
+// FuzzDecrypt asserts that Decrypt never panics for arbitrary payloads and
+// master keys, including the version-prefix validation path. The seeds cover a
+// valid envelope as well as malformed and unsupported-version prefixes.
+func FuzzDecrypt(f *testing.F) {
+	masterKey := []byte("12345678901234567890123456789012")
+	variableID := id.ID("fuzz-variable-id")
+
+	valid, err := Encrypt("seed value", masterKey, variableID, 1)
+	if err == nil {
+		f.Add(valid, masterKey)
+	}
+
+	for _, seed := range []string{
+		"",
+		"v1",
+		"v1:!!!:!!!",
+		"v2:AAAA:AAAA",
+		":AAAA:AAAA",
+		"V1:AAAA:AAAA",
+		"xv1:AAAA:AAAA",
+	} {
+		f.Add(seed, masterKey)
+	}
+
+	f.Fuzz(func(t *testing.T, payload string, masterKey []byte) {
+		_, _ = Decrypt(payload, masterKey, variableID, 1)
+	})
 }

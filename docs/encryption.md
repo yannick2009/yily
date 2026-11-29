@@ -33,6 +33,13 @@ v1:<base64_nonce>:<base64_ciphertext_and_tag>
 * **`<base64_nonce>`**: Standard Base64 representation of the 12-byte random nonce.
 * **`<base64_ciphertext_and_tag>`**: Standard Base64 representation of the encrypted payload and its 16-byte authentication tag.
 
+The version prefix is validated **before** the nonce and ciphertext are decoded.
+`Decrypt` accepts only `v1`; an envelope carrying any other prefix — a future
+`v2`, an empty prefix, or a corrupted prefix such as `xv1` — is rejected with
+`ErrUnsupportedVersion`. This is deliberate: when a future release introduces a
+new scheme, older releases must fail closed instead of silently mis-decoding a
+value they do not understand.
+
 ---
 
 ## 4. Security Guarantees
