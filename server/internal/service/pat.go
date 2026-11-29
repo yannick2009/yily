@@ -158,15 +158,9 @@ func (s *patService) Rotate(ctx context.Context, userID id.ID, patID id.ID, ttl 
 		expiresAt := now.Add(ttl)
 		replacement.ExpiresAt = &expiresAt
 	}
-	if err := s.patRepository.Create(ctx, replacement); err != nil {
-		return "", nil, err
-	}
 
-	// Revoke the old PAT immediately so the leaked secret stops working.
-	if !existing.IsRevoked() {
-		if err := s.patRepository.RevokeByID(ctx, existing.ID, userID, now); err != nil {
-			return "", nil, err
-		}
+	if err := s.patRepository.Rotate(ctx, existing.ID, userID, now, replacement); err != nil {
+		return "", nil, err
 	}
 
 	_ = s.audit.Record(ctx, types.ActionRotated, types.ResourceToken, existing.ID, existing.Name, patMetadata(existing.Scope, replacement.ExpiresAt))
