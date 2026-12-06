@@ -50,8 +50,16 @@ func (r *auditRepository) List(ctx context.Context, filter AuditListFilter) ([]m
 		return nil, 0, err
 	}
 
+	findQuery := query.Order("created_at DESC").Order("id DESC")
+	if filter.Limit > 0 {
+		findQuery = findQuery.Limit(filter.Limit)
+	}
+	if filter.Offset > 0 {
+		findQuery = findQuery.Offset(filter.Offset)
+	}
+
 	var events []model.AuditEvent
-	if err := query.Order("created_at DESC").Order("id DESC").Limit(filter.Limit).Offset(filter.Offset).Find(&events).Error; err != nil {
+	if err := findQuery.Find(&events).Error; err != nil {
 		return nil, 0, err
 	}
 
