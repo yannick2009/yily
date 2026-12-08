@@ -20,6 +20,12 @@ func NewHTTPResponse[T any](c *echo.Context, status int, message string, data T)
 	return c.JSON(status, HTTPResponse[T]{Status: status, Message: message, Data: data})
 }
 
+// NewHTTPError sends a standardized error response carrying a stable code, so
+// middleware can emit the same envelope as the handlers.
+func NewHTTPError(c *echo.Context, status int, code, message string) error {
+	return c.JSON(status, HTTPResponse[any]{Status: status, Code: code, Message: message})
+}
+
 // Ok returns true if the HTTP response status code indicates success (2xx).
 func (c *HTTPResponse[T]) Ok() bool {
 	return c.Status >= 200 && c.Status < 300

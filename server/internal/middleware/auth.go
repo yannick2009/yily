@@ -6,6 +6,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/yannick2009/yily/internal/authctx"
+	"github.com/yannick2009/yily/internal/handler"
 	"github.com/yannick2009/yily/internal/httputil"
 	"github.com/yannick2009/yily/internal/service"
 )
@@ -23,12 +24,12 @@ func RequireAuth(authService service.AuthService, patService service.PATService)
 			if authHeader := strings.TrimSpace(c.Request().Header.Get(AuthorizationHeader)); authHeader != "" {
 				rawToken, ok := extractBearerToken(authHeader)
 				if !ok {
-					return httputil.NewHTTPResponse[any](c, http.StatusUnauthorized, service.ErrUnauthorized.Error(), nil)
+					return httputil.NewHTTPError(c, http.StatusUnauthorized, string(handler.CodeAuthUnauthorized), service.ErrUnauthorized.Error())
 				}
 
 				user, pat, err := patService.Validate(c.Request().Context(), rawToken)
 				if err != nil {
-					return httputil.NewHTTPResponse[any](c, http.StatusUnauthorized, service.ErrUnauthorized.Error(), nil)
+					return httputil.NewHTTPError(c, http.StatusUnauthorized, string(handler.CodeAuthUnauthorized), service.ErrUnauthorized.Error())
 				}
 
 				ctx := authctx.WithAuthenticatedPAT(c.Request().Context(), user, pat)
@@ -39,12 +40,12 @@ func RequireAuth(authService service.AuthService, patService service.PATService)
 			// Otherwise, authenticate via server-side session cookie.
 			cookie, err := c.Cookie(httputil.SessionCookieName)
 			if err != nil || cookie == nil || strings.TrimSpace(cookie.Value) == "" {
-				return httputil.NewHTTPResponse[any](c, http.StatusUnauthorized, service.ErrUnauthorized.Error(), nil)
+				return httputil.NewHTTPError(c, http.StatusUnauthorized, string(handler.CodeAuthUnauthorized), service.ErrUnauthorized.Error())
 			}
 
 			user, session, err := authService.ValidateSession(c.Request().Context(), cookie.Value)
 			if err != nil {
-				return httputil.NewHTTPResponse[any](c, http.StatusUnauthorized, service.ErrUnauthorized.Error(), nil)
+				return httputil.NewHTTPError(c, http.StatusUnauthorized, string(handler.CodeAuthUnauthorized), service.ErrUnauthorized.Error())
 			}
 
 			ctx := authctx.WithAuthenticatedIdentity(c.Request().Context(), user, session)

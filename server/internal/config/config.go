@@ -23,14 +23,14 @@ var (
 	ErrInvalidMasterKeyLength = errors.New("YILY_MASTER_KEY decoded length must be exactly 32 bytes")
 )
 
-// config represents the application configuration.
-type config struct {
+// Config represents the application configuration.
+type Config struct {
 	MasterKey  []byte // AES-256 master key (32 bytes)
 	SetupToken string // setup token for initial configuration
 }
 
 // Load reads and validates the configuration from environment variables.
-func Load() (*config, error) {
+func Load() (*Config, error) {
 	rawKey := getEnv("YILY_MASTER_KEY", "")
 	if rawKey == "" {
 		return nil, ErrMissingMasterKey
@@ -47,7 +47,7 @@ func Load() (*config, error) {
 
 	setupToken := getEnv("YILY_SETUP_TOKEN", "")
 
-	return &config{
+	return &Config{
 		MasterKey:  decodedKey,
 		SetupToken: setupToken,
 	}, nil
