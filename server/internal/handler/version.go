@@ -22,6 +22,7 @@ import (
 const (
 	updateRepository = "yannick2009/yily"
 	updateCacheTTL   = 30 * time.Minute
+	updateEndpoint   = "https://api.github.com/repos/yannick2009/yily/tags?per_page=1"
 )
 
 // VersionHandler defines the interface for serving the server version and updates.
@@ -32,18 +33,23 @@ type VersionHandler interface {
 
 // versionHandler handles HTTP requests for the server version and updates.
 type versionHandler struct {
-	client *http.Client
+	client   *http.Client
+	endpoint string
 
 	mu        sync.Mutex
 	latest    string
 	checkedAt time.Time
 }
 
-// NewVersionHandler creates a new VersionHandler.
+// NewVersionHandler creates a new VersionHandler with the default HTTP client.
 func NewVersionHandler() VersionHandler {
-	return &versionHandler{
-		client: &http.Client{Timeout: 3 * time.Second},
-	}
+	return NewVersionHandlerWithClient(&http.Client{Timeout: 3 * time.Second})
+}
+
+// NewVersionHandlerWithClient creates a new VersionHandler using the provided
+// HTTP client for the update check, so tests can point it at a local server.
+func NewVersionHandlerWithClient(client *http.Client) VersionHandler {
+	return &versionHandler{client: client, endpoint: updateEndpoint}
 }
 
 // Get handles GET /version.
@@ -92,8 +98,7 @@ func (h *versionHandler) latestTag(ctx context.Context) (string, error) {
 
 // fetchLatestTag fetches the latest tag from the GitHub API for the update repository.
 func (h *versionHandler) fetchLatestTag(ctx context.Context) (string, error) {
-	endpoint := fmt.Sprintf("https://api.github.com/repos/%s/tags?per_page=1", updateRepository)
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, h.endpoint, nil)
 	if err != nil {
 		return "", err
 	}

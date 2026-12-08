@@ -5,6 +5,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/yannick2009/yily/internal/authctx"
+	"github.com/yannick2009/yily/internal/handler"
 	"github.com/yannick2009/yily/internal/httputil"
 	"github.com/yannick2009/yily/internal/service"
 )
@@ -15,10 +16,10 @@ func RequireWriteScope() echo.MiddlewareFunc {
 		return func(c *echo.Context) error {
 			scope, ok := authctx.AuthenticatedScopeFromContext(c.Request().Context())
 			if !ok {
-				return httputil.NewHTTPResponse[any](c, http.StatusUnauthorized, service.ErrUnauthorized.Error(), nil)
+				return httputil.NewHTTPError(c, http.StatusUnauthorized, string(handler.CodeAuthUnauthorized), service.ErrUnauthorized.Error())
 			}
 			if !scope.AllowsWrite() {
-				return httputil.NewHTTPResponse[any](c, http.StatusForbidden, service.ErrPATWriteForbidden.Error(), nil)
+				return httputil.NewHTTPError(c, http.StatusForbidden, string(handler.CodeTokenWriteForbidden), service.ErrPATWriteForbidden.Error())
 			}
 			return next(c)
 		}
