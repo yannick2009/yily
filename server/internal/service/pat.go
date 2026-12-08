@@ -48,14 +48,29 @@ type patService struct {
 	audit          AuditService              // audit records audit events for token actions.
 }
 
+// PATConfig holds optional timing parameters for PATService.
+type PATConfig struct {
+	NowFunc func() time.Time // NowFunc returns the current time (injectable for deterministic testing).
+}
+
 // NewPATService creates a new PATService with the provided repositories and audit service.
 func NewPATService(userRepository repository.UserRepository, patRepository repository.PATRepository, audit AuditService) PATService {
+	return NewPATServiceWithConfig(userRepository, patRepository, audit, PATConfig{})
+}
+
+// NewPATServiceWithConfig creates a new PATService with a custom clock function.
+func NewPATServiceWithConfig(userRepository repository.UserRepository, patRepository repository.PATRepository, audit AuditService, cfg PATConfig) PATService {
+	nowFn := cfg.NowFunc
+	if nowFn == nil {
+		nowFn = time.Now
+	}
+
 	return &patService{
 		userRepository: userRepository,
 		patRepository:  patRepository,
 		audit:          audit,
 		defaultTTL:     DefaultPATTTL,
-		nowFunc:        time.Now,
+		nowFunc:        nowFn,
 	}
 }
 
