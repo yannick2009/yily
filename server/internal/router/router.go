@@ -22,6 +22,7 @@ import (
 // value via New(db, cfg).
 type Options struct {
 	DisableRateLimiter bool                   // DisableRateLimiter skips the request rate limiter.
+	RateLimit          float64                // RateLimit overrides the default 50 req/s rate limit.
 	VersionHandler     handler.VersionHandler // VersionHandler overrides the default update-checker handler.
 }
 
@@ -32,6 +33,13 @@ type Option func(*Options)
 // table-driven suites do not trip the 50 req/s default.
 func WithRateLimiterDisabled() Option {
 	return func(o *Options) { o.DisableRateLimiter = true }
+}
+
+// WithRateLimit overrides the request rate limit (requests per second) used by
+// the default in-memory limiter. It lets tests exercise the 429 path without
+// issuing the 50 requests the production default would require.
+func WithRateLimit(rate float64) Option {
+	return func(o *Options) { o.RateLimit = rate }
 }
 
 // WithVersionHandler injects a custom version handler (for example, one that
@@ -99,7 +107,11 @@ func New(db *gorm.DB, cfg *config.Config, opts ...Option) *echo.Echo {
 	server.Use(echomw.BodyLimit(1 << 20))               // 1 MB
 	server.Use(echomw.ContextTimeout(30 * time.Second)) // Set a timeout for request context
 	if !options.DisableRateLimiter {
-		server.Use(echomw.RateLimiter(echomw.NewRateLimiterMemoryStore(50.0))) // Rate limiting 50 requests per second
+		rateLimit := options.RateLimit
+		if rateLimit <= 0 {
+			rateLimit = 50.0
+		}
+		server.Use(echomw.RateLimiter(echomw.NewRateLimiterMemoryStore(rateLimit)))
 	}
 	server.Use(echomw.Secure()) // Enable security headers
 
