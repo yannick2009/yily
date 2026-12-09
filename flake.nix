@@ -89,6 +89,7 @@
           just
           nodejs
           nixfmt
+          shellcheck
         ];
 
         # Keep build output and local env files out of the Nix source.

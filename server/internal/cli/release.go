@@ -19,8 +19,11 @@ import (
 )
 
 const (
-	repository   = "yannick2009/yily"       // Official GitHub repository.
-	binaryName   = "yily-cli"               // Name of the binary.
+	repository = "yannick2009/yily" // Official GitHub repository.
+	binaryName = "yily-cli"         // Name of the binary.
+)
+
+var (
 	apiBase      = "https://api.github.com" // GitHub API base URL.
 	downloadBase = "https://github.com"     // GitHub download base URL.
 )
