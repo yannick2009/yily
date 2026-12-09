@@ -25,6 +25,9 @@ jobs:
       - name: Lint
         run: nix develop --command just lint
 
+      - name: ShellCheck
+        run: nix develop --command shellcheck scripts/*.sh
+
       - name: Test
         run: nix develop --command just test
 

@@ -257,6 +257,8 @@ main() {
       *":${INSTALL_DIR}:"*) ;;
       *)
         log "${INSTALL_DIR} is not in your PATH; add this line to your shell configuration:"
+        # The printed line goes into a shell profile, so $PATH must stay literal.
+        # shellcheck disable=SC2016
         printf '  export PATH="%s:$PATH"\n' "$INSTALL_DIR"
         ;;
     esac
