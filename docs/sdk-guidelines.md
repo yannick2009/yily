@@ -41,6 +41,8 @@ Regardless of language, every SDK exposes a single public package, module, or na
 
 File and module names follow the language's conventions; the responsibilities above must remain identifiable.
 
+When a registry does not permit the name `yily` — npm rejects it as too similar to existing packages (`mlly`, `yalc`, `bili`, `pify`) — the published package uses the repository name `yily-sdk-<language>` (e.g. `yily-sdk-js`, matching `yily-sdk-go`), while the language-level namespace remains `yily` where the language allows it.
+
 ## 4. Public API
 
 Every SDK must expose the same set of capabilities, expressed idiomatically in its language:
@@ -51,7 +53,7 @@ Every SDK must expose the same set of capabilities, expressed idiomatically in i
 - `GetVersion(ctx, name, version)` to retrieve an individual variable at a specific version.
 - `GetAll(ctx)` to retrieve every variable of the environment and its active value as a map or dictionary.
 
-`Config` (or the equivalent configuration type) contains the instance `BaseURL`, `EnvironmentID`, a read-scoped PAT, an optional HTTP client, and an optional request timeout (5 seconds by default). SDKs must **not** load credentials from environment variables themselves.
+`Config` (or the equivalent configuration type) contains the instance `BaseURL`, `EnvironmentID`, a read-scoped PAT, an optional HTTP client or request primitive (such as a custom `fetch` implementation), and an optional request timeout (5 seconds by default). SDKs must **not** load credentials from environment variables themselves.
 
 Example structure mapping (idiomatic to the language):
 
@@ -155,7 +157,14 @@ Metadata may use the variable name alone or one supported option, such as `versi
 
 ## 8. HTTP and Security
 
-Each SDK uses its language's standard HTTP client without additional HTTP dependencies.
+Each SDK uses its language's standard HTTP client without additional HTTP dependencies. Through the configuration, the client may optionally be replaced — for example `HTTPClient *http.Client` in Go or `Config.fetch` in JavaScript — to support proxies, mutual TLS, custom certificate authorities, observability, runtimes without a global `fetch`, and tests. When the option is omitted, the SDK uses the language's standard client or `fetch`.
+
+The injected client is caller-supplied code. It sees the PAT in the request headers and the retrieved values in the responses, so it must be trusted like the application itself. SDK documentation must state that a custom client:
+
+- must honor the SDK's cancellation mechanism (context or `AbortSignal`) so the configured timeout and caller cancellation take effect;
+- must not log, cache, or persist the PAT or retrieved values.
+
+The SDK validates the base URL and sets the bearer token before issuing every request, and it enforces its configured request timeout on every request regardless of any timeout configured on the injected client. The SDK must not provide any option that disables TLS verification, and it must not require a custom client for normal operation.
 
 Every SDK must support:
 
@@ -181,7 +190,7 @@ Every SDK must include test coverage for:
 - HTTP and authentication errors.
 - Request cancellation and timeout handling.
 
-Tests should use the language's standard HTTP test server to simulate API responses.
+Tests should simulate API responses with the language's standard HTTP test server or with an injected HTTP client or fetch implementation.
 
 ## 10. Design Principles
 
