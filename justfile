@@ -4,6 +4,7 @@ alias t := test
 alias c := check
 alias fn := format-nix
 
+alias e2e := test-e2e
 alias bd := build-docker
 alias bc := build-cli
 alias r := release
@@ -24,6 +25,10 @@ lint:
 test:
     (cd server && mkdir -p coverage && go test -race -count=1 -shuffle=on ./... -coverprofile=coverage/coverage.out -covermode=atomic)
     (cd server && go tool cover -func=coverage/coverage.out && go tool cover -html=coverage/coverage.out -o coverage/coverage.html)
+
+# run the end-to-end smoke test against the built server binary (build tag `e2e`; excluded from `test`)
+test-e2e:
+    (cd server && go test -tags e2e -count=1 -timeout=5m ./e2e/...)
 
 # check formatting and lint without modifying files
 check: lint test
