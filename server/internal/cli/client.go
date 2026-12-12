@@ -91,6 +91,7 @@ func (c *Client) do[T any](ctx context.Context, method, path string, body any) (
 	if err != nil {
 		return nil, err
 	}
+	defer resp.Body.Close()
 
 	return decodeResponse[T](resp)
 }
@@ -100,9 +101,6 @@ func decodeResponse[T any](resp *http.Response) (*httputil.HTTPResponse[T], erro
 	if resp == nil {
 		return nil, errors.New("empty HTTP response")
 	}
-	defer func() {
-		_ = resp.Body.Close()
-	}()
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {

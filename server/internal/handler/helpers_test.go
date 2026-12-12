@@ -87,11 +87,10 @@ func Test_parseAuditBoundary(t *testing.T) {
 		return *got
 	}
 
-	got, err := parseAuditBoundary("", false)
-	require.NoError(t, err)
-	require.Nil(t, got)
+	_, err := parseAuditBoundary("", false)
+	require.Error(t, err)
 
-	got, err = parseAuditBoundary("2026-01-31", false)
+	got, err := parseAuditBoundary("2026-01-31", false)
 	require.NoError(t, err)
 	require.Equal(t, time.Date(2026, 1, 31, 0, 0, 0, 0, time.UTC), value(got).UTC())
 

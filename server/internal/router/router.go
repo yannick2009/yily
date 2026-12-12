@@ -221,7 +221,7 @@ func New(db *gorm.DB, cfg *config.Config, opts ...Option) *echo.Echo {
 func registerClient(server *echo.Echo) error {
 	executable, err := os.Executable()
 	if err != nil {
-		return nil
+		return fmt.Errorf("executable: %w", err)
 	}
 
 	dir := filepath.Join(filepath.Dir(executable), "dist")

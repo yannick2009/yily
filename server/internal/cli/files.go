@@ -81,6 +81,7 @@ func (c *Client) PostFile[T any](ctx context.Context, path, filePath string) (*h
 	if err != nil {
 		return nil, err
 	}
+	defer resp.Body.Close()
 
 	return decodeResponse[T](resp)
 }

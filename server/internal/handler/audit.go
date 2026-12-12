@@ -47,13 +47,20 @@ func (h *auditHandler) List(c *echo.Context) error {
 	}
 	offset := max(parseIntParam(c, "offset", 0), 0)
 
-	from, err := parseAuditBoundary(c.QueryParam("from"), false)
-	if err != nil {
-		return httputil.NewHTTPResponse[any](c, http.StatusBadRequest, "invalid from", nil)
+	var from, to *time.Time
+	if raw := c.QueryParam("from"); raw != "" {
+		parsed, err := parseAuditBoundary(raw, false)
+		if err != nil {
+			return httputil.NewHTTPResponse[any](c, http.StatusBadRequest, "invalid from", nil)
+		}
+		from = parsed
 	}
-	to, err := parseAuditBoundary(c.QueryParam("to"), true)
-	if err != nil {
-		return httputil.NewHTTPResponse[any](c, http.StatusBadRequest, "invalid to", nil)
+	if raw := c.QueryParam("to"); raw != "" {
+		parsed, err := parseAuditBoundary(raw, true)
+		if err != nil {
+			return httputil.NewHTTPResponse[any](c, http.StatusBadRequest, "invalid to", nil)
+		}
+		to = parsed
 	}
 
 	filter := service.AuditFilter{
@@ -77,13 +84,20 @@ func (h *auditHandler) List(c *echo.Context) error {
 // Export handles GET /audit/export, streaming every event matching the same
 // filters as List as a CSV attachment. The export is not paginated.
 func (h *auditHandler) Export(c *echo.Context) error {
-	from, err := parseAuditBoundary(c.QueryParam("from"), false)
-	if err != nil {
-		return httputil.NewHTTPResponse[any](c, http.StatusBadRequest, "invalid from", nil)
+	var from, to *time.Time
+	if raw := c.QueryParam("from"); raw != "" {
+		parsed, err := parseAuditBoundary(raw, false)
+		if err != nil {
+			return httputil.NewHTTPResponse[any](c, http.StatusBadRequest, "invalid from", nil)
+		}
+		from = parsed
 	}
-	to, err := parseAuditBoundary(c.QueryParam("to"), true)
-	if err != nil {
-		return httputil.NewHTTPResponse[any](c, http.StatusBadRequest, "invalid to", nil)
+	if raw := c.QueryParam("to"); raw != "" {
+		parsed, err := parseAuditBoundary(raw, true)
+		if err != nil {
+			return httputil.NewHTTPResponse[any](c, http.StatusBadRequest, "invalid to", nil)
+		}
+		to = parsed
 	}
 
 	filter := service.AuditFilter{
@@ -165,14 +179,12 @@ func parseIntParam(c *echo.Context, name string, def int) int {
 	return n
 }
 
-// parseAuditBoundary parses an audit log date boundary. Accepts a date-only
-// value (YYYY-MM-DD) in UTC or a full RFC3339 timestamp. An empty value returns
-// (nil, nil). For a date-only upper bound, inclusiveDay shifts the result to
-// the next midnight so the whole day is covered by the exclusive upper bound.
+// parseAuditBoundary parses a non-empty audit log date boundary. Accepts a
+// date-only value (YYYY-MM-DD) in UTC or a full RFC3339 timestamp. For a
+// date-only upper bound, inclusiveDay shifts the result to the next midnight so
+// the whole day is covered by the exclusive upper bound. Callers treat an empty
+// value as "no boundary" before calling.
 func parseAuditBoundary(raw string, inclusiveDay bool) (*time.Time, error) {
-	if raw == "" {
-		return nil, nil
-	}
 	if t, err := time.ParseInLocation("2006-01-02", raw, time.UTC); err == nil {
 		if inclusiveDay {
 			t = t.Add(24 * time.Hour)
