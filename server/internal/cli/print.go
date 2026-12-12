@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/http"
 	"net/url"
 	"os"
 	"strings"
@@ -94,13 +95,13 @@ func isUsageError(err error) bool {
 // apiErrorHint returns an actionable hint for the most common API errors.
 func apiErrorHint(err *APIError) string {
 	switch {
-	case err.StatusCode == 401:
+	case err.StatusCode == http.StatusUnauthorized:
 		return "\n  Check your token or run `yily-cli login`."
-	case err.StatusCode == 403 && err.Code == "TOKEN_WRITE_FORBIDDEN":
+	case err.StatusCode == http.StatusForbidden && err.Code == "TOKEN_WRITE_FORBIDDEN":
 		return "\n  This command needs a write-scoped token."
-	case err.StatusCode == 403:
+	case err.StatusCode == http.StatusForbidden:
 		return "\n  This token does not have permission for this command."
-	case err.StatusCode == 404:
+	case err.StatusCode == http.StatusNotFound:
 		return "\n  Check the ID, or list the resource first."
 	default:
 		return ""

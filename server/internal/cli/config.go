@@ -17,6 +17,10 @@ type Config struct {
 	ExpireAt *time.Time `json:"expire_at,omitempty"` // ExpireAt is the token expiration time; nil means it never expires.
 }
 
+// ErrConfigNotFound is returned by LoadConfigFile when no saved configuration
+// exists yet, for example before the first login.
+var ErrConfigNotFound = errors.New("config file not found")
+
 // LoadConfigFile loads the configuration from a JSON file.
 func LoadConfigFile() (*Config, error) {
 	configFilePath, err := configPath()
@@ -26,7 +30,7 @@ func LoadConfigFile() (*Config, error) {
 
 	// Check if the configuration file exists
 	if _, err := os.Stat(configFilePath); os.IsNotExist(err) {
-		return nil, nil // Return nil if the config file does not exist
+		return nil, ErrConfigNotFound
 	}
 
 	// Read the configuration file
@@ -47,10 +51,13 @@ func LoadConfigFile() (*Config, error) {
 // NewClientFromConfig loads the saved configuration and returns an authenticated client.
 func NewClientFromConfig() (*Client, error) {
 	cfg, err := LoadConfigFile()
+	if errors.Is(err, ErrConfigNotFound) {
+		return nil, ErrNotAuthenticated
+	}
 	if err != nil {
 		return nil, err
 	}
-	if cfg == nil || cfg.Token == "" {
+	if cfg.Token == "" {
 		return nil, ErrNotAuthenticated
 	}
 	return NewClient(cfg.BaseURL, cfg.Token), nil

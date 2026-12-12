@@ -379,7 +379,7 @@ func Test_Commands_Auth(t *testing.T) {
 	require.Contains(t, out, "Logged out successfully.")
 
 	cfg, err := LoadConfigFile()
-	require.NoError(t, err)
+	require.ErrorIs(t, err, ErrConfigNotFound)
 	require.Nil(t, cfg)
 
 	// Login validates the token and saves it for subsequent commands.

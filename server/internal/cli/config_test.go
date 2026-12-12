@@ -31,9 +31,9 @@ func configFilePath(t *testing.T) string {
 func Test_LoadConfigFile(t *testing.T) {
 	isolateConfig(t)
 
-	// A missing file is not an error: the CLI is simply not configured yet.
+	// A missing file is not a hard error: the CLI is simply not configured yet.
 	cfg, err := LoadConfigFile()
-	require.NoError(t, err)
+	require.ErrorIs(t, err, ErrConfigNotFound)
 	require.Nil(t, cfg)
 
 	// Corrupt JSON is an error carrying the decode context.
