@@ -61,7 +61,11 @@ export function DeleteVariableDialog(props: {
       <p class="text-sm text-ink-muted">
         {t("env.deleteVariableConfirm", { name: props.target?.name ?? "" })}
       </p>
-      <ConfirmWordField word={confirmWord()} value={confirmText()} onInput={(v) => setConfirmText(v)} />
+      <ConfirmWordField
+        word={confirmWord()}
+        value={confirmText()}
+        onInput={(v) => setConfirmText(v)}
+      />
       <Show when={error()}>
         <p class="mt-3 text-sm text-danger">{error()}</p>
       </Show>
