@@ -2,6 +2,7 @@
 export { Dialog } from "./Dialog";
 export { Field } from "./Field";
 export { EmptyState } from "./EmptyState";
+export { Loading } from "./Loading";
 export { ValueGenerator } from "./ValueGenerator";
 export { RevealCountdown } from "./RevealCountdown";
 export { CopyIdButton } from "./CopyIdButton";

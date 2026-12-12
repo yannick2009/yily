@@ -5,12 +5,7 @@ import { copyToClipboard } from "../../lib/clipboard";
 import { t } from "../../lib/i18n";
 import { Icon } from "../ui";
 
-export function CopyIdButton(props: {
-  id: string;
-  name: string;
-  size?: number;
-  class?: string;
-}) {
+export function CopyIdButton(props: { id: string; name: string; size?: number; class?: string }) {
   const [copied, setCopied] = createSignal(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(timer));
