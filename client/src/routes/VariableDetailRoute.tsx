@@ -1,6 +1,6 @@
 // Variable detail: current value, version history with activate/deactivate, and tag editing.
 import { createEffect, createMemo, createResource, createSignal, For, Show } from "solid-js";
-import { A, useParams } from "@solidjs/router";
+import { A, useNavigate, useParams } from "@solidjs/router";
 import { environments, tags, variables } from "../api";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
@@ -9,10 +9,12 @@ import { normalizeVariableName } from "../lib/variable";
 import { formatDate } from "../lib/date";
 import { copyToClipboard } from "../lib/clipboard";
 import { Button, Card, Chip, Icon, Input, Textarea } from "../components/ui";
-import { Dialog, EmptyState, Field, RevealCountdown, ValueGenerator } from "../components/shared";
+import { CopyIdButton, Dialog, EmptyState, Field, RevealCountdown, ValueGenerator } from "../components/shared";
+import { DeleteVariableDialog, EditVariableTagsDialog } from "../components/environment";
 
 export function VariableDetailRoute() {
   const params = useParams();
+  const navigate = useNavigate();
   const projectId = () => params.projectId ?? "";
   const envId = () => params.envId ?? "";
   const variableId = () => params.variableId ?? "";
@@ -28,6 +30,9 @@ export function VariableDetailRoute() {
 
   const variable = () => variableRes();
   const environment = () => envRes();
+
+  // Variable deletion (opened from the page header).
+  const [deleting, setDeleting] = createSignal<{ id: string; name: string } | null>(null);
 
   // Newest first, mirroring GET /variables/:id/versions.
   const versions = createMemo(() => {
@@ -60,7 +65,15 @@ export function VariableDetailRoute() {
   };
 
   const copyCurrent = async () => {
-    if (!(await copyToClipboard(revealedValue() ?? ""))) return;
+    let value = revealedValue();
+    if (value === null) {
+      try {
+        value = await variables.getValue(variableId());
+      } catch {
+        return;
+      }
+    }
+    if (!(await copyToClipboard(value))) return;
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -122,26 +135,7 @@ export function VariableDetailRoute() {
 
   // Edit tags.
   const [tagsOpen, setTagsOpen] = createSignal(false);
-  const [selectedTagIds, setSelectedTagIds] = createSignal<string[]>([]);
-  const openTags = () => {
-    setSelectedTagIds((variable()?.tags ?? []).map((tag) => tag.id));
-    setTagsOpen(true);
-  };
-  const toggleTag = (id: string) =>
-    setSelectedTagIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  const saveTags = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      await variables.setTags(variableId(), selectedTagIds());
-      setTagsOpen(false);
-      await refetchVariable();
-    } catch (err) {
-      setError(errorMessage(err));
-    } finally {
-      setBusy(false);
-    }
-  };
+  const openTags = () => setTagsOpen(true);
 
   // Clear value.
   const [clearOpen, setClearOpen] = createSignal(false);
@@ -210,6 +204,11 @@ export function VariableDetailRoute() {
                     <h1 class="font-mono text-2xl font-semibold tracking-tight">
                       {variable()!.name}
                     </h1>
+                    <CopyIdButton
+                      id={variable()!.id}
+                      name={variable()!.name}
+                      class="text-ink-faint hover:bg-surface-2 hover:text-ink"
+                    />
                     <button
                       type="button"
                       onClick={startRename}
@@ -217,6 +216,14 @@ export function VariableDetailRoute() {
                       aria-label={t("variable.renameAria")}
                     >
                       <Icon name="pencil" size={15} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeleting({ id: variable()!.id, name: variable()!.name })}
+                      class="rounded-md p-1.5 text-ink-faint hover:bg-danger-subtle hover:text-danger"
+                      aria-label={t("common.deleteAria", { name: variable()!.name })}
+                    >
+                      <Icon name="trash" size={15} />
                     </button>
                   </div>
                 }
@@ -399,50 +406,12 @@ export function VariableDetailRoute() {
           </form>
         </Dialog>
 
-        <Dialog
-          open={tagsOpen()}
+        <EditVariableTagsDialog
+          target={tagsOpen() ? (variable() ?? null) : null}
+          projectTags={projectTags()}
           onClose={() => setTagsOpen(false)}
-          title={t("variable.editTags")}
-          footer={
-            <>
-              <Button variant="secondary" onClick={() => setTagsOpen(false)}>
-                {t("common.cancel")}
-              </Button>
-              <Button onClick={saveTags} loading={busy()}>
-                {t("common.save")}
-              </Button>
-            </>
-          }
-        >
-          <Show
-            when={projectTags().length > 0}
-            fallback={<p class="text-sm text-ink-muted">{t("project.noTags")}</p>}
-          >
-            <ul class="space-y-2">
-              <For each={projectTags()}>
-                {(tag) => {
-                  const checked = () => selectedTagIds().includes(tag.id);
-                  return (
-                    <li>
-                      <label class="flex cursor-pointer items-center gap-2 text-sm text-ink">
-                        <input
-                          type="checkbox"
-                          checked={checked()}
-                          onChange={() => toggleTag(tag.id)}
-                          class="h-4 w-4 rounded border-line accent-brand"
-                        />
-                        {tag.name}
-                      </label>
-                    </li>
-                  );
-                }}
-              </For>
-            </ul>
-          </Show>
-          <Show when={error()}>
-            <p class="mt-3 text-sm text-danger">{error()}</p>
-          </Show>
-        </Dialog>
+          onSaved={() => refetchVariable()}
+        />
 
         <Dialog
           open={clearOpen()}
@@ -466,6 +435,12 @@ export function VariableDetailRoute() {
             <p class="mt-3 text-sm text-danger">{error()}</p>
           </Show>
         </Dialog>
+
+        <DeleteVariableDialog
+          target={deleting()}
+          onClose={() => setDeleting(null)}
+          onDeleted={() => navigate(`/projects/${projectId()}/environments/${envId()}`)}
+        />
       </Show>
     </Show>
   );

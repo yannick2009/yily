@@ -5,7 +5,7 @@ import { A } from "@solidjs/router";
 import { t } from "../../lib/i18n";
 import { truncateMiddle } from "../../lib/string";
 import { Chip, Icon } from "../ui";
-import { RevealCountdown } from "../shared";
+import { CopyIdButton, RevealCountdown } from "../shared";
 import type { Variable } from "../../types";
 import { TagList } from "./TagList";
 
@@ -20,6 +20,7 @@ export function VariablesTable(props: {
   onToggleReveal: (id: string) => void;
   onCopy: (id: string) => void;
   onDelete: (target: { id: string; name: string }) => void;
+  onEditTags: (v: Variable) => void;
 }) {
   return (
     <div class="overflow-x-auto rounded-xl border border-line bg-surface">
@@ -29,7 +30,7 @@ export function VariablesTable(props: {
             <th class="px-4 py-3 font-medium">{t("common.name")}</th>
             <th class="w-16 px-4 py-3 text-center font-medium">{t("env.status")}</th>
             <th class="w-64 px-4 py-3 font-medium">{t("env.value")}</th>
-            <th class="px-4 py-3 font-medium">{t("project.tags")}</th>
+            <th class="px-4 py-3 text-center font-medium">{t("project.tags")}</th>
             <th class="w-32 px-4 py-3 text-right font-medium">{t("env.actions")}</th>
           </tr>
         </thead>
@@ -51,6 +52,11 @@ export function VariablesTable(props: {
                       >
                         {v.name}
                       </A>
+                      <CopyIdButton
+                        id={v.id}
+                        name={v.name}
+                        class="text-ink-faint hover:bg-surface-2 hover:text-ink"
+                      />
                       <Show when={!v.active}>
                         <Chip variant="warning" class="shrink-0">
                           {t("variable.needsValue")}
@@ -88,7 +94,7 @@ export function VariablesTable(props: {
                     </div>
                   </td>
                   <td class="py-3 pr-4 align-top">
-                    <TagList tags={variableTags()} max={3} />
+                    <TagList tags={variableTags()} max={3} onAdd={() => props.onEditTags(v)} />
                   </td>
                   <td class="py-3 pr-4 text-right align-top">
                     <div class="flex items-center justify-end gap-1">

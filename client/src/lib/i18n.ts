@@ -282,6 +282,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "Hide version {n}",
     "variable.copyAria": "Copy version {n}",
     "variable.editTags": "Edit tags",
+    "variable.addTag": "Add",
     "variable.clearValue": "Clear value",
     "variable.clearValueConfirm":
       "This will deactivate every version of {name} and remove its current value.",
@@ -699,6 +700,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "Masquer la version {n}",
     "variable.copyAria": "Copier la version {n}",
     "variable.editTags": "Modifier les étiquettes",
+    "variable.addTag": "Ajouter",
     "variable.clearValue": "Vider la valeur",
     "variable.clearValueConfirm":
       "Ceci désactivera toutes les versions de {name} et supprimera sa valeur actuelle.",
@@ -1118,6 +1120,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "Ocultar la versión {n}",
     "variable.copyAria": "Copiar la versión {n}",
     "variable.editTags": "Editar etiquetas",
+    "variable.addTag": "Añadir",
     "variable.clearValue": "Vaciar valor",
     "variable.clearValueConfirm":
       "Esto desactivará todas las versiones de {name} y eliminará su valor actual.",
@@ -1541,6 +1544,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "Version {n} ausblenden",
     "variable.copyAria": "Version {n} kopieren",
     "variable.editTags": "Tags bearbeiten",
+    "variable.addTag": "Hinzufügen",
     "variable.clearValue": "Wert leeren",
     "variable.clearValueConfirm":
       "Dies deaktiviert alle Versionen von {name} und entfernt den aktuellen Wert.",
@@ -1965,6 +1969,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "Nascondi la versione {n}",
     "variable.copyAria": "Copia la versione {n}",
     "variable.editTags": "Modifica etichette",
+    "variable.addTag": "Aggiungi",
     "variable.clearValue": "Svuota valore",
     "variable.clearValueConfirm":
       "Questo disattiverà tutte le versioni di {name} e rimuoverà il suo valore attuale.",
@@ -2384,6 +2389,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "Ocultar a versão {n}",
     "variable.copyAria": "Copiar a versão {n}",
     "variable.editTags": "Editar etiquetas",
+    "variable.addTag": "Adicionar",
     "variable.clearValue": "Limpar valor",
     "variable.clearValueConfirm":
       "Isso desativará todas as versões de {name} e removerá seu valor atual.",
@@ -2805,6 +2811,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "Скрыть версию {n}",
     "variable.copyAria": "Копировать версию {n}",
     "variable.editTags": "Изменить теги",
+    "variable.addTag": "Добавить",
     "variable.clearValue": "Очистить значение",
     "variable.clearValueConfirm":
       "Это деактивирует все версии {name} и удалит его текущее значение.",
@@ -3214,6 +3221,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "隐藏版本 {n}",
     "variable.copyAria": "复制版本 {n}",
     "variable.editTags": "编辑标签",
+    "variable.addTag": "添加",
     "variable.clearValue": "清除值",
     "variable.clearValueConfirm": "这将停用 {name} 的所有版本并移除其当前值。",
     "variable.noVersions": "还没有版本",
@@ -3624,6 +3632,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "バージョン {n} を隠す",
     "variable.copyAria": "バージョン {n} をコピー",
     "variable.editTags": "タグを編集",
+    "variable.addTag": "追加",
     "variable.clearValue": "値をクリア",
     "variable.clearValueConfirm":
       "これにより {name} のすべてのバージョンが無効化され、現在の値が削除されます。",
@@ -4037,6 +4046,7 @@ const messages: Record<LangCode, Messages> = {
     "variable.hideAria": "버전 {n} 숨기기",
     "variable.copyAria": "버전 {n} 복사",
     "variable.editTags": "태그 편집",
+    "variable.addTag": "추가",
     "variable.clearValue": "값 비우기",
     "variable.clearValueConfirm":
       "이 작업은 {name}의 모든 버전을 비활성화하고 현재 값을 제거합니다.",

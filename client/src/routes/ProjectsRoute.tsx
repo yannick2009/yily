@@ -5,7 +5,7 @@ import { projects } from "../api";
 import { plural, t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
 import { Button, Card, Icon, Input } from "../components/ui";
-import { Dialog, EmptyState, Field } from "../components/shared";
+import { ConfirmWordField, CopyIdButton, Dialog, EmptyState, Field } from "../components/shared";
 
 export function ProjectsRoute() {
   const navigate = useNavigate();
@@ -25,6 +25,8 @@ export function ProjectsRoute() {
     deleting();
     setConfirmText("");
   });
+  // The word to type to confirm deletion ("Delete", "Supprimer", …).
+  const deleteWord = () => t("common.delete");
 
   // Navigate to the project detail page when a project is clicked.
   const openProject = (id: string) => navigate(`/projects/${id}`);
@@ -51,7 +53,7 @@ export function ProjectsRoute() {
   const confirmDelete = async () => {
     const d = deleting();
     if (!d) return;
-    if (confirmText().trim() !== d.name) return;
+    if (confirmText().trim().toLowerCase() !== deleteWord().toLowerCase()) return;
     setBusy(true);
     setError(null);
     try {
@@ -120,19 +122,26 @@ export function ProjectsRoute() {
                         <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-subtle text-brand">
                           <Icon name="folder" size={18} />
                         </div>
-                        <button
-                          type="button"
-                          class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-danger-subtle hover:text-danger focus-visible:opacity-100 group-hover:opacity-100"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setDeleting({ id: project.id, name: project.name });
-                          }}
-                          aria-label={t("common.deleteAria", {
-                            name: project.name,
-                          })}
-                        >
-                          <Icon name="trash" size={15} />
-                        </button>
+                        <div class="flex items-center gap-0.5">
+                          <CopyIdButton
+                            id={project.id}
+                            name={project.name}
+                            class="text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100"
+                          />
+                          <button
+                            type="button"
+                            class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-danger-subtle hover:text-danger focus-visible:opacity-100 group-hover:opacity-100"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDeleting({ id: project.id, name: project.name });
+                            }}
+                            aria-label={t("common.deleteAria", {
+                              name: project.name,
+                            })}
+                          >
+                            <Icon name="trash" size={15} />
+                          </button>
+                        </div>
                       </div>
 
                       <h2 class="mt-4 text-base font-semibold">{project.name}</h2>
@@ -195,7 +204,7 @@ export function ProjectsRoute() {
               variant="danger"
               onClick={confirmDelete}
               loading={busy()}
-              disabled={confirmText().trim() !== (deleting()?.name ?? "")}
+              disabled={confirmText().trim().toLowerCase() !== deleteWord().toLowerCase()}
             >
               {t("common.delete")}
             </Button>
@@ -205,13 +214,7 @@ export function ProjectsRoute() {
         <p class="text-sm text-ink-muted">
           {t("projects.deleteConfirm", { name: deleting()?.name ?? "" })}
         </p>
-        <div class="mt-4 space-y-1.5">
-          <span class="block text-sm font-medium text-ink">{t("common.confirmTypeName")}</span>
-          <code class="inline-block rounded-md bg-brand-subtle px-2 py-1 font-mono text-sm text-brand">
-            {deleting()?.name ?? ""}
-          </code>
-          <Input value={confirmText()} onInput={(e) => setConfirmText(e.currentTarget.value)} />
-        </div>
+        <ConfirmWordField word={deleteWord()} value={confirmText()} onInput={(v) => setConfirmText(v)} />
         <Show when={error()}>
           <p class="mt-3 text-sm text-danger">{error()}</p>
         </Show>
