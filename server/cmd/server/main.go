@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"os"
 	"os/signal"
@@ -16,10 +17,12 @@ import (
 
 // entry point for the server application.
 func main() {
-	// Load configuration settings
+	// Load configuration settings. Refuse to start with a clear, stack-free
+	// error when the required environment is missing or invalid.
 	cfg, err := config.Load()
 	if err != nil {
-		panic(err)
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
 
 	// Initialize the database connection
