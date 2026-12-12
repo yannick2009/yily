@@ -16,15 +16,28 @@ default:
 start:
     hivemind
 
+# format & lint the client code
+lint-client:
+    (cd client && npx vp check --fix)
+
 # format & lint the server code
-lint:
-    (cd client && npx vp check --fix) && \
+lint-server:
     (cd server && go fmt ./... && golangci-lint run ./... && go tool nilaway ./...)
 
+# format & lint both the client and the server
+lint: lint-client lint-server
+
 # run the server test suite with coverage and a per-function summary
-test:
+test-server:
     (cd server && mkdir -p coverage && go test -race -count=1 -shuffle=on ./... -coverprofile=coverage/coverage.out -covermode=atomic)
     (cd server && go tool cover -func=coverage/coverage.out && go tool cover -html=coverage/coverage.out -o coverage/coverage.html)
+
+# run the client test suite (Vitest via vite-plus)
+test-client:
+    (cd client && npm test)
+
+# run both the server and client test suites
+test: test-server test-client
 
 # run the end-to-end smoke test against the built server binary (build tag `e2e`; excluded from `test`)
 test-e2e:
