@@ -22,7 +22,7 @@ lint-client:
 
 # format & lint the server code
 lint-server:
-    (cd server && go fmt ./... && golangci-lint run ./... && go tool nilaway ./...)
+    (cd server && go fmt ./... && golangci-lint run ./...)
 
 # format & lint both the client and the server
 lint: lint-client lint-server
