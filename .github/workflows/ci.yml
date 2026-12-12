@@ -31,6 +31,9 @@ jobs:
       - name: Test
         run: nix develop --command just test
 
+      - name: Test E2E
+        run: nix develop --command just test-e2e
+
       - name: Upload coverage
         uses: actions/upload-artifact@v7.0.2
         with:
