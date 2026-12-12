@@ -176,6 +176,17 @@ less install.sh
 bash install.sh --pre-release
 ```
 
+## Backup, restore and upgrade
+
+Yily keeps every secret in a single SQLite database, encrypted with the
+`YILY_MASTER_KEY`. Restoring that database only works with the exact key that
+encrypted it, so keep that key: without it the stored secrets cannot be
+decrypted.
+
+Read [docs/operations.md](docs/operations.md) for the full procedure (what to
+back up, offline and online backup, restore, upgrade and rollback), with
+commands that have been verified against a real instance.
+
 ## SDKs
 
 Official SDKs are available to integrate Yily into your applications:
@@ -224,7 +235,7 @@ Yily encrypts secret values at rest using AES-256-GCM. The server requires a 32-
 
 3. **Important precautions:**
    - **Keep it secret:** Never commit the master key or a populated `.env` file to version control.
-   - **Backup securely:** Store `YILY_MASTER_KEY` in a secure location separate from the SQLite database.
+   - **Backup securely:** Store `YILY_MASTER_KEY` in a secure location separate from the SQLite database. See the [operations guide](docs/operations.md) for the full backup, restore and upgrade procedure.
    - **Unrecoverable on loss:** If the master key is lost, all encrypted secrets become permanently unrecoverable.
    - **Persistence:** Do not generate a new key on every restart; reuse the same key to retain access to existing data.
 
