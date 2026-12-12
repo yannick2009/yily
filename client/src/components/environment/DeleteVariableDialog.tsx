@@ -1,10 +1,10 @@
-// Confirm variable deletion.
+// Confirm variable deletion by typing the localized word ("Delete", "Supprimer", …).
 import { createEffect, createSignal, Show } from "solid-js";
 import { variables } from "../../api";
 import { t } from "../../lib/i18n";
 import { errorMessage } from "../../lib/errors";
 import { Button } from "../ui";
-import { Dialog } from "../shared";
+import { ConfirmWordField, Dialog } from "../shared";
 
 export function DeleteVariableDialog(props: {
   target: { id: string; name: string } | null;
@@ -13,14 +13,22 @@ export function DeleteVariableDialog(props: {
 }) {
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal<string | null>(null);
+  const [confirmText, setConfirmText] = createSignal("");
+
+  // The word to type is the localized "Delete" label ("Supprimer", "Eliminar", …).
+  const confirmWord = () => t("common.delete");
+  const confirmed = () => confirmText().trim().toLowerCase() === confirmWord().toLowerCase();
 
   createEffect(() => {
-    if (props.target) setError(null);
+    if (props.target) {
+      setError(null);
+      setConfirmText("");
+    }
   });
 
   const confirm = async () => {
     const d = props.target;
-    if (!d) return;
+    if (!d || !confirmed()) return;
     setBusy(true);
     setError(null);
     try {
@@ -44,7 +52,7 @@ export function DeleteVariableDialog(props: {
           <Button variant="secondary" onClick={props.onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="danger" onClick={confirm} loading={busy()}>
+          <Button variant="danger" onClick={confirm} loading={busy()} disabled={!confirmed()}>
             {t("common.delete")}
           </Button>
         </>
@@ -53,6 +61,7 @@ export function DeleteVariableDialog(props: {
       <p class="text-sm text-ink-muted">
         {t("env.deleteVariableConfirm", { name: props.target?.name ?? "" })}
       </p>
+      <ConfirmWordField word={confirmWord()} value={confirmText()} onInput={(v) => setConfirmText(v)} />
       <Show when={error()}>
         <p class="mt-3 text-sm text-danger">{error()}</p>
       </Show>
