@@ -133,7 +133,7 @@
           version = version;
           src = clientSrc;
           # Update after changing client/package-lock.json.
-          npmDepsHash = "sha256-LW3lAwBIi4kKZUEO7BzhMlMFSmNbLbKwKb+VxSDaCfs=";
+          npmDepsHash = "sha256-K6znE9gnJIqV7Y3lFV0a3T8AUV3w9LbBJ6Cd0g+QMXo=";
           npmInstallFlags = [ "--silent" ];
           installPhase = ''
             mkdir -p $out

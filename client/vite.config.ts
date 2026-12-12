@@ -10,6 +10,12 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   plugins: lazyPlugins(() => [solid(), tailwindcss()]),
+  test: {
+    environment: "happy-dom",
+    coverage: {
+      include: ["src/lib/**", "src/api/**"],
+    },
+  },
   server: {
     port: 9557,
     proxy: {
