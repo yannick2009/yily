@@ -48,20 +48,16 @@ export function VariablesTable(props: {
                     <div class="flex items-center gap-2">
                       <A
                         href={`/projects/${props.projectId}/environments/${props.envId}/variables/${v.id}`}
-                        class="font-mono text-sm text-ink hover:text-brand hover:underline"
+                        class="min-w-0 truncate font-mono text-sm text-ink hover:text-brand hover:underline"
+                        title={v.name}
                       >
                         {v.name}
                       </A>
                       <CopyIdButton
                         id={v.id}
                         name={v.name}
-                        class="text-ink-faint hover:bg-surface-2 hover:text-ink"
+                        class="shrink-0 text-ink-faint hover:bg-surface-2 hover:text-ink"
                       />
-                      <Show when={!v.active}>
-                        <Chip variant="warning" class="shrink-0">
-                          {t("variable.needsValue")}
-                        </Chip>
-                      </Show>
                     </div>
                   </td>
                   <td class="py-3 pl-4 pr-4 text-center align-top">
@@ -75,6 +71,11 @@ export function VariablesTable(props: {
                   </td>
                   <td class="py-3 pr-4 align-top">
                     <div class="flex items-center gap-2">
+                      <Show when={!v.active}>
+                        <Chip variant="warning" class="shrink-0">
+                          {t("variable.needsValue")}
+                        </Chip>
+                      </Show>
                       <code
                         class={[
                           "min-w-0 flex-1 truncate font-mono text-sm",
