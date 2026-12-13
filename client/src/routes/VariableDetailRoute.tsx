@@ -383,10 +383,10 @@ export function VariableDetailRoute() {
           title={t("variable.newVersion")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setNewOpen(false)}>
+              <Button variant="secondary" icon="x" onClick={() => setNewOpen(false)}>
                 {t("common.cancel")}
               </Button>
-              <Button type="submit" form="new-version-form" loading={busy()}>
+              <Button type="submit" icon="plus" form="new-version-form" loading={busy()}>
                 {t("variable.newVersion")}
               </Button>
             </>
@@ -421,10 +421,10 @@ export function VariableDetailRoute() {
           title={t("variable.clearValue")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setClearOpen(false)}>
+              <Button variant="secondary" icon="x" onClick={() => setClearOpen(false)}>
                 {t("common.cancel")}
               </Button>
-              <Button variant="danger" onClick={clearValue} loading={busy()}>
+              <Button variant="danger" icon="x-circle" onClick={clearValue} loading={busy()}>
                 {t("variable.clearValue")}
               </Button>
             </>

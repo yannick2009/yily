@@ -440,10 +440,10 @@ export function ProjectDetailRoute() {
           title={t("project.newEnvironment")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setEnvOpen(false)}>
+              <Button variant="secondary" icon="x" onClick={() => setEnvOpen(false)}>
                 {t("common.cancel")}
               </Button>
-              <Button type="submit" form="new-env-form" loading={envBusy()}>
+              <Button type="submit" icon="plus" form="new-env-form" loading={envBusy()}>
                 {t("project.createEnvironment")}
               </Button>
             </>
@@ -478,10 +478,10 @@ export function ProjectDetailRoute() {
           title={t("project.newTag")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setTagOpen(false)}>
+              <Button variant="secondary" icon="x" onClick={() => setTagOpen(false)}>
                 {t("common.cancel")}
               </Button>
-              <Button type="submit" form="new-tag-form" loading={tagBusy()}>
+              <Button type="submit" icon="plus" form="new-tag-form" loading={tagBusy()}>
                 {t("project.createTag")}
               </Button>
             </>
@@ -507,10 +507,10 @@ export function ProjectDetailRoute() {
           title={t("env.duplicateTitle")}
           footer={
             <>
-              <Button variant="secondary" onClick={closeClone}>
+              <Button variant="secondary" icon="x" onClick={closeClone}>
                 {t("common.cancel")}
               </Button>
-              <Button type="submit" form="clone-env-form" loading={cloneBusy()}>
+              <Button type="submit" icon="duplicate" form="clone-env-form" loading={cloneBusy()}>
                 {t("env.duplicate")}
               </Button>
             </>
@@ -552,10 +552,11 @@ export function ProjectDetailRoute() {
           title={t("project.deleteEnvironment")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setDeletingEnv(null)}>
+              <Button variant="secondary" icon="x" onClick={() => setDeletingEnv(null)}>
                 {t("common.cancel")}
               </Button>
               <Button
+                icon="trash"
                 variant="danger"
                 onClick={confirmDeleteEnv}
                 loading={deleteBusy()}
@@ -587,10 +588,15 @@ export function ProjectDetailRoute() {
           title={t("project.deleteTag")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setDeletingTag(null)}>
+              <Button variant="secondary" icon="x" onClick={() => setDeletingTag(null)}>
                 {t("common.cancel")}
               </Button>
-              <Button variant="danger" onClick={confirmDeleteTag} loading={deleteBusy()}>
+              <Button
+                variant="danger"
+                icon="trash"
+                onClick={confirmDeleteTag}
+                loading={deleteBusy()}
+              >
                 {t("common.delete")}
               </Button>
             </>
@@ -610,10 +616,11 @@ export function ProjectDetailRoute() {
           title={t("projects.deleteTitle")}
           footer={
             <>
-              <Button variant="secondary" onClick={closeDeleteProject}>
+              <Button variant="secondary" icon="x" onClick={closeDeleteProject}>
                 {t("common.cancel")}
               </Button>
               <Button
+                icon="trash"
                 variant="danger"
                 onClick={confirmDeleteProject}
                 loading={projectDeleteBusy()}

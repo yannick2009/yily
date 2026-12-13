@@ -51,10 +51,10 @@ export function EditVariableTagsDialog(props: {
       title={t("variable.editTags")}
       footer={
         <>
-          <Button variant="secondary" onClick={props.onClose}>
+          <Button variant="secondary" icon="x" onClick={props.onClose}>
             {t("common.cancel")}
           </Button>
-          <Button onClick={save} loading={busy()}>
+          <Button icon="check" onClick={save} loading={busy()}>
             {t("common.save")}
           </Button>
         </>

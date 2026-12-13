@@ -121,7 +121,7 @@ export function TokensRoute() {
         onClose={() => setUseOpen(false)}
         title={t("tokens.docs")}
         footer={
-          <Button variant="secondary" onClick={() => setUseOpen(false)}>
+          <Button variant="secondary" icon="x" onClick={() => setUseOpen(false)}>
             {t("common.close")}
           </Button>
         }

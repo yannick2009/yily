@@ -173,10 +173,10 @@ export function ProjectsRoute() {
         title={t("projects.new")}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setCreateOpen(false)}>
+            <Button variant="secondary" icon="x" onClick={() => setCreateOpen(false)}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" form="new-project-form" loading={busy()}>
+            <Button type="submit" icon="plus" form="new-project-form" loading={busy()}>
               {t("projects.create")}
             </Button>
           </>
@@ -202,10 +202,11 @@ export function ProjectsRoute() {
         title={t("projects.deleteTitle")}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setDeleting(null)}>
+            <Button variant="secondary" icon="x" onClick={() => setDeleting(null)}>
               {t("common.cancel")}
             </Button>
             <Button
+              icon="trash"
               variant="danger"
               onClick={confirmDelete}
               loading={busy()}

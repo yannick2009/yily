@@ -73,7 +73,7 @@ export function ImportVariablesDialog(props: {
       onClose={close}
       title={t("env.importTitle")}
       footer={
-        <Button variant="secondary" onClick={close}>
+        <Button variant="secondary" icon="x" onClick={close}>
           {t("common.cancel")}
         </Button>
       }

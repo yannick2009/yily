@@ -349,10 +349,15 @@ export function ProfileRoute() {
         title={t("settings.totpSetupTitle")}
         footer={
           <>
-            <Button variant="secondary" onClick={closeSetup}>
+            <Button variant="secondary" icon="x" onClick={closeSetup}>
               {t("common.cancel")}
             </Button>
-            <Button onClick={confirmSetup} loading={busy()} disabled={code().length !== 6}>
+            <Button
+              icon="check"
+              onClick={confirmSetup}
+              loading={busy()}
+              disabled={code().length !== 6}
+            >
               {t("settings.totpConfirm")}
             </Button>
           </>
@@ -414,10 +419,11 @@ export function ProfileRoute() {
         title={t("settings.totpDisableTitle")}
         footer={
           <>
-            <Button variant="secondary" onClick={closeDisable}>
+            <Button variant="secondary" icon="x" onClick={closeDisable}>
               {t("common.cancel")}
             </Button>
             <Button
+              icon="key-off"
               variant="danger"
               onClick={disable}
               loading={busy()}
@@ -453,10 +459,10 @@ export function ProfileRoute() {
         title={t("settings.profileEdit")}
         footer={
           <>
-            <Button variant="secondary" onClick={closeProfile}>
+            <Button variant="secondary" icon="x" onClick={closeProfile}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" form="profile-form" loading={profileBusy()}>
+            <Button type="submit" icon="check" form="profile-form" loading={profileBusy()}>
               {t("common.save")}
             </Button>
           </>
@@ -506,10 +512,10 @@ export function ProfileRoute() {
         title={t("settings.changePassword")}
         footer={
           <>
-            <Button variant="secondary" onClick={closePassword}>
+            <Button variant="secondary" icon="x" onClick={closePassword}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" form="password-form" loading={passwordBusy()}>
+            <Button type="submit" icon="check" form="password-form" loading={passwordBusy()}>
               {t("common.save")}
             </Button>
           </>

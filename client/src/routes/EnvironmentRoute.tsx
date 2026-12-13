@@ -458,10 +458,11 @@ export function EnvironmentRoute() {
           title={t("project.deleteEnvironment")}
           footer={
             <>
-              <Button variant="secondary" onClick={closeDeleteEnv}>
+              <Button variant="secondary" icon="x" onClick={closeDeleteEnv}>
                 {t("common.cancel")}
               </Button>
               <Button
+                icon="trash"
                 variant="danger"
                 onClick={confirmDeleteEnv}
                 loading={deleteBusy()}

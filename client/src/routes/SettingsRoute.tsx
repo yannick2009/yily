@@ -152,10 +152,11 @@ export function SettingsRoute() {
         title={t("projects.deleteAllTitle")}
         footer={
           <>
-            <Button variant="secondary" onClick={closeClearAll}>
+            <Button variant="secondary" icon="x" onClick={closeClearAll}>
               {t("common.cancel")}
             </Button>
             <Button
+              icon="trash"
               variant="danger"
               onClick={clearAll}
               loading={busy()}

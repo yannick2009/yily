@@ -49,10 +49,16 @@ export function DeleteVariableDialog(props: {
       title={t("env.deleteVariable")}
       footer={
         <>
-          <Button variant="secondary" onClick={props.onClose}>
+          <Button variant="secondary" icon="x" onClick={props.onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="danger" onClick={confirm} loading={busy()} disabled={!confirmed()}>
+          <Button
+            variant="danger"
+            icon="trash"
+            onClick={confirm}
+            loading={busy()}
+            disabled={!confirmed()}
+          >
             {t("common.delete")}
           </Button>
         </>
