@@ -13,10 +13,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Profile editing from the profile page via `PATCH /api/v1/auth/me`: the display name is trimmed and validated, the email is normalized and validated, and changing the email requires the account password (`AUTH_CURRENT_PASSWORD_REQUIRED`). Successful updates are recorded as `profile_updated` audit events.
 - Password change via `PATCH /api/v1/auth/me/password` after re-verifying the current password with Argon2id (`AUTH_INVALID_CURRENT_PASSWORD`). The existing 12–128 character complexity policy is enforced, only the new hash is stored, and the change is recorded as a `password_changed` audit event.
 - New stable error codes: `AUTH_INVALID_EMAIL`, `AUTH_CURRENT_PASSWORD_REQUIRED` and `AUTH_INVALID_CURRENT_PASSWORD`.
+- A "Report a bug" link in the web app's Settings page, opening the project's GitHub issue tracker.
 
 ### Changed
 
 - `yily-cli environments export` now writes a new timestamped file (`export_<name>_<YYYYMMDD-HHMMSS>.<ext>`) when no output file is given, in the current directory or in the `-o <directory>`. It never overwrites an existing file: on a name collision it adds `-2`, `-3`, and so on. An explicit `-o <file>` still overwrites that file.
+- Verification codes (web login and two-factor setup) now use a six-box input with auto-advance and paste support instead of a single text field.
+- The tokens page now explains how to use a personal access token in an in-app dialog — the `yily-cli login` command and the `Authorization: Bearer` header — instead of linking to an external docs site.
+- Loading states in the web UI now show a spinner and keep the previous data visible while a sort, search or filter request is in flight, removing the flicker that previously unmounted the table on every refetch.
+- Form inputs now carry placeholder hints, and dialog action buttons now carry icons, for a more consistent interface.
 
 ### Security
 
