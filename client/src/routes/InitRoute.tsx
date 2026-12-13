@@ -86,6 +86,7 @@ export function InitRoute() {
               <Input
                 value={name()}
                 onInput={(e) => setName(e.currentTarget.value)}
+                placeholder={t("common.namePlaceholder")}
                 autocomplete="name"
               />
             </Field>
@@ -124,6 +125,7 @@ export function InitRoute() {
                 type="password"
                 value={confirm()}
                 onInput={(e) => setConfirm(e.currentTarget.value)}
+                placeholder={t("settings.confirmPasswordPlaceholder")}
                 autocomplete="new-password"
               />
             </Field>

@@ -129,6 +129,7 @@ export function RecoverRoute() {
                     type="password"
                     value={confirm()}
                     onInput={(e) => setConfirm(e.currentTarget.value)}
+                    placeholder={t("settings.confirmPasswordPlaceholder")}
                     autocomplete="new-password"
                   />
                 </Field>

@@ -281,6 +281,7 @@ export function ProjectDetailRoute() {
                 ref={(el) => (renameInput = el)}
                 value={draft()}
                 onInput={(e) => setDraft(e.currentTarget.value)}
+                placeholder={t("projects.namePlaceholder")}
                 onKeyDown={onRenameKey}
                 onBlur={commitRename}
                 class="max-w-xs"

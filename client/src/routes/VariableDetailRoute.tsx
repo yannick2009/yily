@@ -238,6 +238,7 @@ export function VariableDetailRoute() {
                   ref={(el) => (renameInput = el)}
                   value={draft()}
                   onInput={(e) => setDraft(normalizeVariableName(e.currentTarget.value))}
+                  placeholder={t("env.varNamePlaceholder")}
                   onKeyDown={onRenameKey}
                   onBlur={commitRename}
                   class="max-w-xs font-mono"

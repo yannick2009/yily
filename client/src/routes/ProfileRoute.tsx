@@ -436,6 +436,7 @@ export function ProfileRoute() {
               type="password"
               value={disablePassword()}
               onInput={(e) => setDisablePassword(e.currentTarget.value)}
+              placeholder={t("login.passwordPlaceholder")}
               autocomplete="current-password"
             />
           </Field>
@@ -466,6 +467,7 @@ export function ProfileRoute() {
             <Input
               value={profileName()}
               onInput={(e) => setProfileName(e.currentTarget.value)}
+              placeholder={t("common.namePlaceholder")}
               autocomplete="name"
             />
           </Field>
@@ -474,6 +476,7 @@ export function ProfileRoute() {
               type="email"
               value={profileEmail()}
               onInput={(e) => setProfileEmail(e.currentTarget.value)}
+              placeholder={t("login.emailPlaceholder")}
               autocomplete="email"
             />
           </Field>
@@ -486,6 +489,7 @@ export function ProfileRoute() {
                 type="password"
                 value={profilePassword()}
                 onInput={(e) => setProfilePassword(e.currentTarget.value)}
+                placeholder={t("login.passwordPlaceholder")}
                 autocomplete="current-password"
               />
             </Field>
@@ -517,6 +521,7 @@ export function ProfileRoute() {
               type="password"
               value={currentPassword()}
               onInput={(e) => setCurrentPassword(e.currentTarget.value)}
+              placeholder={t("login.passwordPlaceholder")}
               autocomplete="current-password"
             />
           </Field>
@@ -526,6 +531,7 @@ export function ProfileRoute() {
                 type={showNewPassword() ? "text" : "password"}
                 value={newPassword()}
                 onInput={(e) => setNewPassword(e.currentTarget.value)}
+                placeholder={t("login.passwordPlaceholder")}
                 autocomplete="new-password"
                 style={{ "padding-right": "2.5rem" }}
               />
@@ -544,6 +550,7 @@ export function ProfileRoute() {
               type={showNewPassword() ? "text" : "password"}
               value={confirmPassword()}
               onInput={(e) => setConfirmPassword(e.currentTarget.value)}
+              placeholder={t("settings.confirmPasswordPlaceholder")}
               autocomplete="new-password"
             />
           </Field>

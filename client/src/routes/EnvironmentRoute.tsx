@@ -281,6 +281,7 @@ export function EnvironmentRoute() {
                   ref={(el) => (renameInput = el)}
                   value={draftName()}
                   onInput={(e) => setDraftName(e.currentTarget.value)}
+                  placeholder={t("project.envNamePlaceholder")}
                   onKeyDown={onRenameKey}
                   onBlur={commitRename}
                   class="max-w-xs"
