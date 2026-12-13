@@ -4,12 +4,21 @@ import { A, useNavigate, useParams } from "@solidjs/router";
 import { environments, tags, variables } from "../api";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { isInitialLoading } from "../lib/resources";
 import { createRevealController } from "../lib/reveal";
 import { normalizeVariableName } from "../lib/variable";
 import { formatDate } from "../lib/date";
 import { copyToClipboard } from "../lib/clipboard";
 import { Button, Card, Chip, Icon, Input, Textarea } from "../components/ui";
-import { CopyIdButton, Dialog, EmptyState, Field, RevealCountdown, ValueGenerator } from "../components/shared";
+import {
+  CopyIdButton,
+  Dialog,
+  EmptyState,
+  Field,
+  Loading,
+  RevealCountdown,
+  ValueGenerator,
+} from "../components/shared";
 import { DeleteVariableDialog, EditVariableTagsDialog } from "../components/environment";
 
 export function VariableDetailRoute() {
@@ -169,10 +178,7 @@ export function VariableDetailRoute() {
   };
 
   return (
-    <Show
-      when={!variableRes.loading}
-      fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-    >
+    <Show when={!isInitialLoading(variableRes)} fallback={<Loading />}>
       <Show
         when={variable()}
         fallback={
@@ -271,8 +277,8 @@ export function VariableDetailRoute() {
             <Show
               when={currentVersion()}
               fallback={
-                versionsRes.loading ? (
-                  <p class="text-sm text-ink-muted">{t("common.loading")}</p>
+                isInitialLoading(versionsRes) ? (
+                  <Loading compact />
                 ) : (
                   <p class="text-sm text-ink-muted">{t("variable.noActiveValue")}</p>
                 )
@@ -321,12 +327,7 @@ export function VariableDetailRoute() {
 
           <section>
             <h2 class="mb-3 text-base font-semibold">{t("variable.versions")}</h2>
-            <Show
-              when={!versionsRes.loading}
-              fallback={
-                <p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>
-              }
-            >
+            <Show when={!isInitialLoading(versionsRes)} fallback={<Loading />}>
               <Show
                 when={versions().length > 0}
                 fallback={

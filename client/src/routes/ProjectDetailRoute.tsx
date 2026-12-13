@@ -4,8 +4,16 @@ import { A, useNavigate, useParams } from "@solidjs/router";
 import { environments, projects, tags } from "../api";
 import { plural, t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { isInitialLoading } from "../lib/resources";
 import { Button, Chip, Icon, Input, Textarea } from "../components/ui";
-import { ConfirmWordField, CopyIdButton, Dialog, EmptyState, Field } from "../components/shared";
+import {
+  ConfirmWordField,
+  CopyIdButton,
+  Dialog,
+  EmptyState,
+  Field,
+  Loading,
+} from "../components/shared";
 
 export function ProjectDetailRoute() {
   const params = useParams();
@@ -216,10 +224,7 @@ export function ProjectDetailRoute() {
   };
 
   return (
-    <Show
-      when={!projectRes.loading}
-      fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-    >
+    <Show when={!isInitialLoading(projectRes)} fallback={<Loading />}>
       <Show
         when={project()}
         fallback={
@@ -292,10 +297,7 @@ export function ProjectDetailRoute() {
                 </Button>
               </div>
 
-              <Show
-                when={!envs.loading}
-                fallback={<p class="text-sm text-ink-muted">{t("common.loading")}</p>}
-              >
+              <Show when={!isInitialLoading(envs)} fallback={<Loading compact />}>
                 <Show
                   when={envList().length > 0}
                   fallback={
@@ -392,10 +394,7 @@ export function ProjectDetailRoute() {
                 </Button>
               </div>
 
-              <Show
-                when={!tagsRes.loading}
-                fallback={<p class="text-sm text-ink-muted">{t("common.loading")}</p>}
-              >
+              <Show when={!isInitialLoading(tagsRes)} fallback={<Loading compact />}>
                 <Show
                   when={tagList().length > 0}
                   fallback={

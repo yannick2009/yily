@@ -4,8 +4,16 @@ import { useNavigate } from "@solidjs/router";
 import { projects } from "../api";
 import { plural, t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { isInitialLoading } from "../lib/resources";
 import { Button, Card, Icon, Input } from "../components/ui";
-import { ConfirmWordField, CopyIdButton, Dialog, EmptyState, Field } from "../components/shared";
+import {
+  ConfirmWordField,
+  CopyIdButton,
+  Dialog,
+  EmptyState,
+  Field,
+  Loading,
+} from "../components/shared";
 
 export function ProjectsRoute() {
   const navigate = useNavigate();
@@ -79,10 +87,7 @@ export function ProjectsRoute() {
         </Button>
       </div>
 
-      <Show
-        when={!list.loading}
-        fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-      >
+      <Show when={!isInitialLoading(list)} fallback={<Loading />}>
         <Show
           when={(list() ?? []).length > 0}
           fallback={
@@ -214,7 +219,11 @@ export function ProjectsRoute() {
         <p class="text-sm text-ink-muted">
           {t("projects.deleteConfirm", { name: deleting()?.name ?? "" })}
         </p>
-        <ConfirmWordField word={deleteWord()} value={confirmText()} onInput={(v) => setConfirmText(v)} />
+        <ConfirmWordField
+          word={deleteWord()}
+          value={confirmText()}
+          onInput={(v) => setConfirmText(v)}
+        />
         <Show when={error()}>
           <p class="mt-3 text-sm text-danger">{error()}</p>
         </Show>

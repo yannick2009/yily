@@ -6,8 +6,10 @@ import { dashboard } from "../api";
 import { currentUser } from "../store";
 import { plural, t } from "../lib/i18n";
 import { timeAgo } from "../lib/date";
+import { isInitialLoading } from "../lib/resources";
 import type { AuditEvent } from "../types";
 import { Card, Chip, Icon, type IconName } from "../components/ui";
+import { Loading } from "../components/shared";
 
 interface Stat {
   label: string;
@@ -54,10 +56,7 @@ export function DashboardRoute() {
         <p class="mt-1 text-sm text-ink-muted">{t("dashboard.subtitle")}</p>
       </div>
 
-      <Show
-        when={!data.loading}
-        fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-      >
+      <Show when={!isInitialLoading(data)} fallback={<Loading />}>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <For each={stats()}>{(stat) => <StatCard stat={stat} />}</For>
         </div>

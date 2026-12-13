@@ -5,10 +5,11 @@ import { A, useNavigate, useParams } from "@solidjs/router";
 import { environments, projects, tags, variables } from "../api";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { isInitialLoading } from "../lib/resources";
 import { createRevealController } from "../lib/reveal";
 import { copyToClipboard } from "../lib/clipboard";
 import { Button, ChipButton, Icon, Input } from "../components/ui";
-import { ConfirmWordField, CopyIdButton, Dialog, EmptyState } from "../components/shared";
+import { ConfirmWordField, CopyIdButton, Dialog, EmptyState, Loading } from "../components/shared";
 import type { Variable } from "../types";
 import {
   CreateVariableDialog,
@@ -75,7 +76,9 @@ export function EnvironmentRoute() {
   const variableList = () => varsRes() ?? [];
   const tagList = () => tagsRes() ?? [];
   const filtering = () => debouncedQuery().trim() !== "" || selectedTags().length > 0;
-  const hasVariables = () => variableList().length > 0 || filtering();
+  const refreshing = () => varsRes.state === "refreshing";
+  const effectiveFiltering = () => filtering() || refreshing();
+  const hasVariables = () => variableList().length > 0 || effectiveFiltering();
 
   // Value reveal + copy. Revealed values auto-hide after 20s, with a countdown.
   // The server only exposes the current value on demand, so we fetch it here.
@@ -220,10 +223,7 @@ export function EnvironmentRoute() {
   };
 
   return (
-    <Show
-      when={!envRes.loading}
-      fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-    >
+    <Show when={!isInitialLoading(envRes)} fallback={<Loading />}>
       <Show
         when={environment()}
         fallback={
@@ -387,19 +387,16 @@ export function EnvironmentRoute() {
             </div>
           </Show>
 
-          <Show
-            when={!varsRes.loading}
-            fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-          >
+          <Show when={!isInitialLoading(varsRes)} fallback={<Loading />}>
             <Show
               when={variableList().length > 0}
               fallback={
                 <EmptyState
                   icon="lock"
-                  title={filtering() ? t("env.noVariablesMatch") : t("env.noVariables")}
-                  description={filtering() ? t("env.tryRemoving") : t("env.addFirst")}
+                  title={effectiveFiltering() ? t("env.noVariablesMatch") : t("env.noVariables")}
+                  description={effectiveFiltering() ? t("env.tryRemoving") : t("env.addFirst")}
                   action={
-                    filtering() ? undefined : (
+                    effectiveFiltering() ? undefined : (
                       <Button icon="plus" onClick={() => setCreateOpen(true)}>
                         {t("env.newVariable")}
                       </Button>

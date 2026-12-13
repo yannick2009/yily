@@ -3,9 +3,10 @@
 import { createMemo, createResource, createSignal, For, Show } from "solid-js";
 import { tokens } from "../api";
 import { t } from "../lib/i18n";
+import { isInitialLoading } from "../lib/resources";
 import type { Token } from "../types";
 import { Button, Card, Icon } from "../components/ui";
-import { EmptyState } from "../components/shared";
+import { EmptyState, Loading } from "../components/shared";
 import {
   CreateTokenDialog,
   RevokeTokenDialog,
@@ -75,10 +76,7 @@ export function TokensRoute() {
         </a>
       </div>
 
-      <Show
-        when={!list.loading}
-        fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-      >
+      <Show when={!isInitialLoading(list)} fallback={<Loading />}>
         <Show
           when={visibleTokens().length > 0}
           fallback={
