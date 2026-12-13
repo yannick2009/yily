@@ -4,17 +4,12 @@ import { useNavigate } from "@solidjs/router";
 import { auth } from "../api";
 import type { TOTPSetup } from "../types";
 import { Button, Chip, Icon, Input } from "../components/ui";
-import { Dialog, Field } from "../components/shared";
+import { CodeInput, Dialog, Field } from "../components/shared";
 import { copyToClipboard } from "../lib/clipboard";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
 import { isStrongPassword } from "../lib/password";
 import { currentUser, logout, setCurrentUser, setTOTPEnabled } from "../store";
-
-// Keep only digits so pasted codes with spaces or dashes are accepted.
-function normalizeCode(value: string): string {
-  return value.replace(/\D/g, "").slice(0, 6);
-}
 
 export function ProfileRoute() {
   const navigate = useNavigate();
@@ -396,15 +391,7 @@ export function ProfileRoute() {
 
         <div class="mt-4">
           <Field label={t("settings.totpCode")}>
-            <Input
-              value={code()}
-              onInput={(e) => setCode(normalizeCode(e.currentTarget.value))}
-              inputMode="numeric"
-              pattern="[0-9]*"
-              maxlength={6}
-              autocomplete="one-time-code"
-              placeholder="123456"
-            />
+            <CodeInput value={code()} onChange={setCode} />
           </Field>
         </div>
 
