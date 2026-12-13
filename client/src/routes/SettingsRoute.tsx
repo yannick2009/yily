@@ -104,7 +104,7 @@ export function SettingsRoute() {
               <Icon name="github" size={18} />
             </a>
             <a
-              href="https://yily.io"
+              href="https://yily.dev"
               target="_blank"
               rel="noreferrer"
               class="rounded-md p-2 text-ink-muted hover:bg-surface-2 hover:text-ink"

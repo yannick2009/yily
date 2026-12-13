@@ -296,6 +296,10 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "Authenticate the CLI and API clients to read your secrets.",
     "tokens.create": "Create token",
     "tokens.docs": "How to use a token",
+    "tokens.howIntro":
+      "A personal access token authenticates the Yily CLI and any HTTP client to your server.",
+    "tokens.howCli": "With the CLI",
+    "tokens.howApi": "With the HTTP API",
     "tokens.bannerTitle": "Tokens grant programmatic access to your variables",
     "tokens.bannerBody":
       "Use them with the Yily CLI or from any client calling the API. Treat them like passwords. The secret is only shown once, at creation.",
@@ -717,6 +721,10 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "Authentifiez le CLI et les clients d'API pour lire vos secrets.",
     "tokens.create": "Créer un jeton",
     "tokens.docs": "Comment utiliser un jeton",
+    "tokens.howIntro":
+      "Un jeton d'accès personnel authentifie le CLI Yily et tout client HTTP auprès de votre serveur.",
+    "tokens.howCli": "Avec le CLI",
+    "tokens.howApi": "Avec l'API HTTP",
     "tokens.bannerTitle": "Les jetons donnent un accès programmatique à vos variables",
     "tokens.bannerBody":
       "Utilisez-les avec le CLI Yily ou depuis n'importe quel client appelant l'API. Traitez-les comme des mots de passe. Le secret n'est affiché qu'une seule fois, à la création.",
@@ -1139,6 +1147,10 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "Autentica el CLI y los clientes de la API para leer tus secretos.",
     "tokens.create": "Crear token",
     "tokens.docs": "Cómo usar un token",
+    "tokens.howIntro":
+      "Un token de acceso personal autentica el CLI de Yily y cualquier cliente HTTP ante tu servidor.",
+    "tokens.howCli": "Con el CLI",
+    "tokens.howApi": "Con la API HTTP",
     "tokens.bannerTitle": "Los tokens dan acceso programático a tus variables",
     "tokens.bannerBody":
       "Úsalos con el CLI de Yily o desde cualquier cliente que llame a la API. Trátalos como contraseñas. El secreto solo se muestra una vez, al crearlo.",
@@ -1567,6 +1579,10 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "Authentifiziere das CLI und API-Clients, um deine Geheimnisse zu lesen.",
     "tokens.create": "Token erstellen",
     "tokens.docs": "So verwendest du ein Token",
+    "tokens.howIntro":
+      "Ein persönlicher Zugriffstoken authentifiziert die Yily-CLI und jeden HTTP-Client gegenüber deinem Server.",
+    "tokens.howCli": "Mit der CLI",
+    "tokens.howApi": "Mit der HTTP-API",
     "tokens.bannerTitle": "Tokens gewähren programmatischen Zugriff auf deine Variablen",
     "tokens.bannerBody":
       "Verwende sie mit dem Yily-CLI oder von jedem Client, der die API aufruft. Behandle sie wie Passwörter. Das Geheimnis wird nur einmal, bei der Erstellung, angezeigt.",
@@ -1995,6 +2011,10 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "Autentica il CLI e i client API per leggere i tuoi segreti.",
     "tokens.create": "Crea token",
     "tokens.docs": "Come usare un token",
+    "tokens.howIntro":
+      "Un token di accesso personale autentica la CLI Yily e qualsiasi client HTTP verso il tuo server.",
+    "tokens.howCli": "Con la CLI",
+    "tokens.howApi": "Con l'API HTTP",
     "tokens.bannerTitle": "I token danno accesso programmatico alle tue variabili",
     "tokens.bannerBody":
       "Usali con il CLI di Yily o da qualsiasi client che chiama l'API. Trattali come password. Il segreto viene mostrato una sola volta, alla creazione.",
@@ -2417,6 +2437,10 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "Autentique o CLI e os clientes da API para ler seus segredos.",
     "tokens.create": "Criar token",
     "tokens.docs": "Como usar um token",
+    "tokens.howIntro":
+      "Um token de acesso pessoal autentica a CLI Yily e qualquer cliente HTTP no seu servidor.",
+    "tokens.howCli": "Com a CLI",
+    "tokens.howApi": "Com a API HTTP",
     "tokens.bannerTitle": "Os tokens dão acesso programático às suas variáveis",
     "tokens.bannerBody":
       "Use-os com o CLI do Yily ou em qualquer cliente que chame a API. Trate-os como senhas. O segredo só é mostrado uma vez, na criação.",
@@ -2842,6 +2866,10 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "Аутентифицируйте CLI и API-клиенты для чтения ваших секретов.",
     "tokens.create": "Создать токен",
     "tokens.docs": "Как использовать токен",
+    "tokens.howIntro":
+      "Персональный токен доступа аутентифицирует CLI Yily и любой HTTP-клиент на вашем сервере.",
+    "tokens.howCli": "С помощью CLI",
+    "tokens.howApi": "С помощью HTTP API",
     "tokens.bannerTitle": "Токены дают программный доступ к вашим переменным",
     "tokens.bannerBody":
       "Используйте их с CLI Yily или из любого клиента, обращающегося к API. Обращайтесь с ними как с паролями. Секрет показывается только один раз — при создании.",
@@ -3254,6 +3282,9 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "对 CLI 和 API 客户端进行身份验证以读取您的密钥。",
     "tokens.create": "创建令牌",
     "tokens.docs": "如何使用令牌",
+    "tokens.howIntro": "个人访问令牌可让 Yily CLI 及任何 HTTP 客户端对您的服务器进行身份验证。",
+    "tokens.howCli": "使用 CLI",
+    "tokens.howApi": "使用 HTTP API",
     "tokens.bannerTitle": "令牌可对您的变量进行编程访问",
     "tokens.bannerBody":
       "可将它们与 Yily CLI 或任何调用 API 的客户端一起使用。请像密码一样对待它们。密钥仅在创建时显示一次。",
@@ -3669,6 +3700,10 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "CLI や API クライアントを認証してシークレットを読み取ります。",
     "tokens.create": "トークンを作成",
     "tokens.docs": "トークンの使い方",
+    "tokens.howIntro":
+      "パーソナルアクセストークンは、Yily CLI および任意の HTTP クライアントをサーバーに対して認証します。",
+    "tokens.howCli": "CLI で使用",
+    "tokens.howApi": "HTTP API で使用",
     "tokens.bannerTitle": "トークンは変数へのプログラムによるアクセスを許可します",
     "tokens.bannerBody":
       "Yily CLI や API を呼び出す任意のクライアントで使用できます。パスワードと同様に扱ってください。シークレットは作成時に一度だけ表示されます。",
@@ -4086,6 +4121,9 @@ const messages: Record<LangCode, Messages> = {
     "tokens.subtitle": "CLI 및 API 클라이언트를 인증하여 시크릿을 읽습니다.",
     "tokens.create": "토큰 만들기",
     "tokens.docs": "토큰 사용 방법",
+    "tokens.howIntro": "개인 액세스 토큰은 Yily CLI와 모든 HTTP 클라이언트를 서버에 인증합니다.",
+    "tokens.howCli": "CLI로 사용",
+    "tokens.howApi": "HTTP API로 사용",
     "tokens.bannerTitle": "토큰은 변수에 대한 프로그래밍 방식 접근을 허용합니다",
     "tokens.bannerBody":
       "Yily CLI 또는 API를 호출하는 모든 클라이언트에서 사용하세요. 비밀번호처럼 취급하세요. 시크릿은 생성 시 한 번만 표시됩니다.",

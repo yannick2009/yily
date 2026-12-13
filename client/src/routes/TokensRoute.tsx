@@ -6,7 +6,7 @@ import { t } from "../lib/i18n";
 import { isInitialLoading } from "../lib/resources";
 import type { Token } from "../types";
 import { Button, Card, Icon } from "../components/ui";
-import { EmptyState, Loading } from "../components/shared";
+import { Dialog, EmptyState, Loading } from "../components/shared";
 import {
   CreateTokenDialog,
   RevokeTokenDialog,
@@ -21,6 +21,7 @@ export function TokensRoute() {
   const [rotating, setRotating] = createSignal<Token | null>(null);
   const [deleting, setDeleting] = createSignal<Token | null>(null);
   const [showRevoked, setShowRevoked] = createSignal(false);
+  const [useOpen, setUseOpen] = createSignal(false);
 
   const visibleTokens = createMemo<Token[]>(() => {
     const all = list() ?? [];
@@ -65,15 +66,14 @@ export function TokensRoute() {
               : t("tokens.showRevoked", { count: revokedCount() })}
           </button>
         </Show>
-        <a
-          href="https://docs.yily.io"
-          target="_blank"
-          rel="noreferrer"
+        <button
+          type="button"
+          onClick={() => setUseOpen(true)}
           class="inline-flex items-center gap-1.5 text-sm text-brand hover:underline"
         >
           <Icon name="book-open" size={14} />
           {t("tokens.docs")}
-        </a>
+        </button>
       </div>
 
       <Show when={!isInitialLoading(list)} fallback={<Loading />}>
@@ -115,6 +115,39 @@ export function TokensRoute() {
         onClose={() => setDeleting(null)}
         onRevoked={() => refetch()}
       />
+
+      <Dialog
+        open={useOpen()}
+        onClose={() => setUseOpen(false)}
+        title={t("tokens.docs")}
+        footer={
+          <Button variant="secondary" onClick={() => setUseOpen(false)}>
+            {t("common.close")}
+          </Button>
+        }
+      >
+        <div class="space-y-4 text-sm">
+          <p class="text-ink-muted">{t("tokens.howIntro")}</p>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+              {t("tokens.howCli")}
+            </h3>
+            <code class="block overflow-x-auto rounded-md bg-surface-2 px-3 py-2 font-mono text-xs text-ink">
+              yily-cli login --url &lt;URL&gt; --token &lt;TOKEN&gt;
+            </code>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+              {t("tokens.howApi")}
+            </h3>
+            <code class="block overflow-x-auto rounded-md bg-surface-2 px-3 py-2 font-mono text-xs text-ink">
+              Authorization: Bearer &lt;token&gt;
+            </code>
+          </div>
+        </div>
+      </Dialog>
     </div>
   );
 }
