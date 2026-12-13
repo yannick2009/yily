@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <img src="logo.svg" alt="Overmind" />
+    <img src="banner.png" alt="Yily — open-source secret management" width="800" />
   </picture>
 </p>
 
