@@ -1,17 +1,20 @@
 // Environment page: header + rename/description editing, search/sort/tag filter, and the variables table.
 // Create/delete/import/export are delegated to dialog components.
 import { createEffect, createResource, createSignal, For, Show, onCleanup } from "solid-js";
-import { A, useParams } from "@solidjs/router";
+import { A, useNavigate, useParams } from "@solidjs/router";
 import { environments, projects, tags, variables } from "../api";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { isInitialLoading } from "../lib/resources";
 import { createRevealController } from "../lib/reveal";
 import { copyToClipboard } from "../lib/clipboard";
 import { Button, ChipButton, Icon, Input } from "../components/ui";
-import { EmptyState } from "../components/shared";
+import { ConfirmWordField, CopyIdButton, Dialog, EmptyState, Loading } from "../components/shared";
+import type { Variable } from "../types";
 import {
   CreateVariableDialog,
   DeleteVariableDialog,
+  EditVariableTagsDialog,
   ExportVariablesDialog,
   ImportVariablesDialog,
   SortPill,
@@ -23,6 +26,7 @@ type SortOrder = "asc" | "desc";
 
 export function EnvironmentRoute() {
   const params = useParams();
+  const navigate = useNavigate();
   const projectId = () => params.projectId ?? "";
   const envId = () => params.envId ?? "";
 
@@ -72,7 +76,9 @@ export function EnvironmentRoute() {
   const variableList = () => varsRes() ?? [];
   const tagList = () => tagsRes() ?? [];
   const filtering = () => debouncedQuery().trim() !== "" || selectedTags().length > 0;
-  const hasVariables = () => variableList().length > 0 || filtering();
+  const refreshing = () => varsRes.state === "refreshing";
+  const effectiveFiltering = () => filtering() || refreshing();
+  const hasVariables = () => variableList().length > 0 || effectiveFiltering();
 
   // Value reveal + copy. Revealed values auto-hide after 20s, with a countdown.
   // The server only exposes the current value on demand, so we fetch it here.
@@ -100,7 +106,15 @@ export function EnvironmentRoute() {
   };
 
   const copy = async (id: string) => {
-    await copyToClipboard(revealedValues()[id] ?? "");
+    let value = revealedValues()[id];
+    if (value === undefined) {
+      try {
+        value = await variables.getValue(id);
+      } catch {
+        return;
+      }
+    }
+    if (!(await copyToClipboard(value))) return;
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1500);
   };
@@ -113,6 +127,39 @@ export function EnvironmentRoute() {
   } | null>(null);
   const [importOpen, setImportOpen] = createSignal(false);
   const [exportOpen, setExportOpen] = createSignal(false);
+  const [editingTags, setEditingTags] = createSignal<Variable | null>(null);
+
+  // Delete environment. Confirmation requires typing the localized "Delete" word.
+  const [deletingEnv, setDeletingEnv] = createSignal(false);
+  const [deleteConfirmText, setDeleteConfirmText] = createSignal("");
+  const [deleteBusy, setDeleteBusy] = createSignal(false);
+  const [deleteError, setDeleteError] = createSignal<string | null>(null);
+  const deleteWord = () => t("common.delete");
+  const deleteConfirmed = () =>
+    deleteConfirmText().trim().toLowerCase() === deleteWord().toLowerCase();
+
+  const openDeleteEnv = () => {
+    setDeleteConfirmText("");
+    setDeleteError(null);
+    setDeletingEnv(true);
+  };
+  const closeDeleteEnv = () => {
+    setDeletingEnv(false);
+    setDeleteConfirmText("");
+  };
+  const confirmDeleteEnv = async () => {
+    if (!deleteConfirmed()) return;
+    setDeleteBusy(true);
+    setDeleteError(null);
+    try {
+      await environments.remove(envId());
+      navigate(`/projects/${projectId()}`);
+    } catch (err) {
+      setDeleteError(errorMessage(err));
+    } finally {
+      setDeleteBusy(false);
+    }
+  };
 
   // Rename environment (inline).
   let renameInput: HTMLInputElement | undefined;
@@ -176,10 +223,7 @@ export function EnvironmentRoute() {
   };
 
   return (
-    <Show
-      when={!envRes.loading}
-      fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-    >
+    <Show when={!isInitialLoading(envRes)} fallback={<Loading />}>
       <Show
         when={environment()}
         fallback={
@@ -209,6 +253,11 @@ export function EnvironmentRoute() {
                 fallback={
                   <div class="flex items-center gap-2">
                     <h1 class="text-2xl font-semibold tracking-tight">{environment()!.name}</h1>
+                    <CopyIdButton
+                      id={environment()!.id}
+                      name={environment()!.name}
+                      class="text-ink-faint hover:bg-surface-2 hover:text-ink"
+                    />
                     <button
                       type="button"
                       onClick={startRename}
@@ -217,6 +266,14 @@ export function EnvironmentRoute() {
                     >
                       <Icon name="pencil" size={15} />
                     </button>
+                    <button
+                      type="button"
+                      onClick={openDeleteEnv}
+                      class="rounded-md p-1.5 text-ink-faint hover:bg-danger-subtle hover:text-danger"
+                      aria-label={t("common.deleteAria", { name: environment()!.name })}
+                    >
+                      <Icon name="trash" size={15} />
+                    </button>
                   </div>
                 }
               >
@@ -224,6 +281,7 @@ export function EnvironmentRoute() {
                   ref={(el) => (renameInput = el)}
                   value={draftName()}
                   onInput={(e) => setDraftName(e.currentTarget.value)}
+                  placeholder={t("project.envNamePlaceholder")}
                   onKeyDown={onRenameKey}
                   onBlur={commitRename}
                   class="max-w-xs"
@@ -330,19 +388,16 @@ export function EnvironmentRoute() {
             </div>
           </Show>
 
-          <Show
-            when={!varsRes.loading}
-            fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-          >
+          <Show when={!isInitialLoading(varsRes)} fallback={<Loading />}>
             <Show
               when={variableList().length > 0}
               fallback={
                 <EmptyState
                   icon="lock"
-                  title={filtering() ? t("env.noVariablesMatch") : t("env.noVariables")}
-                  description={filtering() ? t("env.tryRemoving") : t("env.addFirst")}
+                  title={effectiveFiltering() ? t("env.noVariablesMatch") : t("env.noVariables")}
+                  description={effectiveFiltering() ? t("env.tryRemoving") : t("env.addFirst")}
                   action={
-                    filtering() ? undefined : (
+                    effectiveFiltering() ? undefined : (
                       <Button icon="plus" onClick={() => setCreateOpen(true)}>
                         {t("env.newVariable")}
                       </Button>
@@ -362,6 +417,7 @@ export function EnvironmentRoute() {
                 onToggleReveal={toggleReveal}
                 onCopy={copy}
                 onDelete={setDeleting}
+                onEditTags={setEditingTags}
               />
             </Show>
           </Show>
@@ -378,6 +434,12 @@ export function EnvironmentRoute() {
           onClose={() => setDeleting(null)}
           onDeleted={() => refetchVars()}
         />
+        <EditVariableTagsDialog
+          target={editingTags()}
+          projectTags={tagList()}
+          onClose={() => setEditingTags(null)}
+          onSaved={() => refetchVars()}
+        />
         <ImportVariablesDialog
           open={importOpen()}
           onClose={() => setImportOpen(false)}
@@ -389,6 +451,40 @@ export function EnvironmentRoute() {
           onClose={() => setExportOpen(false)}
           envId={envId()}
         />
+
+        <Dialog
+          open={deletingEnv()}
+          onClose={closeDeleteEnv}
+          title={t("project.deleteEnvironment")}
+          footer={
+            <>
+              <Button variant="secondary" icon="x" onClick={closeDeleteEnv}>
+                {t("common.cancel")}
+              </Button>
+              <Button
+                icon="trash"
+                variant="danger"
+                onClick={confirmDeleteEnv}
+                loading={deleteBusy()}
+                disabled={!deleteConfirmed()}
+              >
+                {t("common.delete")}
+              </Button>
+            </>
+          }
+        >
+          <p class="text-sm text-ink-muted">
+            {t("project.deleteEnvironmentConfirm", { name: environment()?.name ?? "" })}
+          </p>
+          <ConfirmWordField
+            word={deleteWord()}
+            value={deleteConfirmText()}
+            onInput={(v) => setDeleteConfirmText(v)}
+          />
+          <Show when={deleteError()}>
+            <p class="mt-3 text-sm text-danger">{deleteError()}</p>
+          </Show>
+        </Dialog>
       </Show>
     </Show>
   );

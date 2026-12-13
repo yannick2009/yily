@@ -7,9 +7,10 @@ import { t } from "../lib/i18n";
 import { formatDate, timeAgo } from "../lib/date";
 import type { AuditEvent } from "../types";
 import { Button, Chip, ChipButton, Icon, Input } from "../components/ui";
-import { Dialog, EmptyState } from "../components/shared";
+import { Dialog, EmptyState, Loading } from "../components/shared";
 import { downloadBlob } from "../lib/download";
 import { errorMessage } from "../lib/errors";
+import { isInitialLoading } from "../lib/resources";
 
 const ACTIONS = [
   "created",
@@ -211,10 +212,7 @@ export function AuditRoute() {
         </div>
       </div>
 
-      <Show
-        when={!eventsRes.loading}
-        fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-      >
+      <Show when={!isInitialLoading(eventsRes)} fallback={<Loading />}>
         <Show
           when={events().length > 0}
           fallback={

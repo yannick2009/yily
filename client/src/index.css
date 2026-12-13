@@ -177,3 +177,28 @@ button:not(:disabled),
 .textarea:disabled {
   opacity: 0.5;
 }
+
+/* Single-digit OTP cells: fixed size, centered, same focus treatment as .input. */
+.code-cell {
+  width: 2.5rem;
+  padding: 0.5rem 0;
+  line-height: 1.25rem;
+  text-align: center;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
+  font-size: 1.125rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  border-radius: 0.5rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.code-cell:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 18%, transparent);
+  outline: none;
+}

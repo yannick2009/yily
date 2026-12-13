@@ -51,10 +51,10 @@ export function CreateVariableDialog(props: {
       title={t("env.newVariable")}
       footer={
         <>
-          <Button variant="secondary" onClick={close}>
+          <Button variant="secondary" icon="x" onClick={close}>
             {t("common.cancel")}
           </Button>
-          <Button type="submit" form="new-variable-form" loading={busy()}>
+          <Button type="submit" icon="plus" form="new-variable-form" loading={busy()}>
             {t("env.createVariable")}
           </Button>
         </>

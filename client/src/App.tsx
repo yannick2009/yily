@@ -4,6 +4,7 @@ import { createResource, Show } from "solid-js";
 import { Navigate, Route, Router, type RouteSectionProps } from "@solidjs/router";
 import { AppShell } from "./layouts/AppShell";
 import { Spinner } from "./components/ui";
+import { isInitialLoading } from "./lib/resources";
 import { AuditRoute } from "./routes/AuditRoute";
 import { DashboardRoute } from "./routes/DashboardRoute";
 import { EnvironmentRoute } from "./routes/EnvironmentRoute";
@@ -72,7 +73,7 @@ export default function App() {
   const [ready] = createResource(boot);
 
   return (
-    <Show when={!ready.loading} fallback={<Splash />}>
+    <Show when={!isInitialLoading(ready)} fallback={<Splash />}>
       <Router>
         <Route path="/init" component={InitOnly} />
         <Route path="/login" component={LoginOnly} />

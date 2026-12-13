@@ -4,17 +4,12 @@ import { useNavigate } from "@solidjs/router";
 import { auth } from "../api";
 import type { TOTPSetup } from "../types";
 import { Button, Chip, Icon, Input } from "../components/ui";
-import { Dialog, Field } from "../components/shared";
+import { CodeInput, Dialog, Field } from "../components/shared";
 import { copyToClipboard } from "../lib/clipboard";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
 import { isStrongPassword } from "../lib/password";
 import { currentUser, logout, setCurrentUser, setTOTPEnabled } from "../store";
-
-// Keep only digits so pasted codes with spaces or dashes are accepted.
-function normalizeCode(value: string): string {
-  return value.replace(/\D/g, "").slice(0, 6);
-}
 
 export function ProfileRoute() {
   const navigate = useNavigate();
@@ -349,10 +344,15 @@ export function ProfileRoute() {
         title={t("settings.totpSetupTitle")}
         footer={
           <>
-            <Button variant="secondary" onClick={closeSetup}>
+            <Button variant="secondary" icon="x" onClick={closeSetup}>
               {t("common.cancel")}
             </Button>
-            <Button onClick={confirmSetup} loading={busy()} disabled={code().length !== 6}>
+            <Button
+              icon="check"
+              onClick={confirmSetup}
+              loading={busy()}
+              disabled={code().length !== 6}
+            >
               {t("settings.totpConfirm")}
             </Button>
           </>
@@ -391,15 +391,7 @@ export function ProfileRoute() {
 
         <div class="mt-4">
           <Field label={t("settings.totpCode")}>
-            <Input
-              value={code()}
-              onInput={(e) => setCode(normalizeCode(e.currentTarget.value))}
-              inputMode="numeric"
-              pattern="[0-9]*"
-              maxlength={6}
-              autocomplete="one-time-code"
-              placeholder="123456"
-            />
+            <CodeInput value={code()} onChange={setCode} />
           </Field>
         </div>
 
@@ -414,10 +406,11 @@ export function ProfileRoute() {
         title={t("settings.totpDisableTitle")}
         footer={
           <>
-            <Button variant="secondary" onClick={closeDisable}>
+            <Button variant="secondary" icon="x" onClick={closeDisable}>
               {t("common.cancel")}
             </Button>
             <Button
+              icon="key-off"
               variant="danger"
               onClick={disable}
               loading={busy()}
@@ -436,6 +429,7 @@ export function ProfileRoute() {
               type="password"
               value={disablePassword()}
               onInput={(e) => setDisablePassword(e.currentTarget.value)}
+              placeholder={t("login.passwordPlaceholder")}
               autocomplete="current-password"
             />
           </Field>
@@ -452,10 +446,10 @@ export function ProfileRoute() {
         title={t("settings.profileEdit")}
         footer={
           <>
-            <Button variant="secondary" onClick={closeProfile}>
+            <Button variant="secondary" icon="x" onClick={closeProfile}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" form="profile-form" loading={profileBusy()}>
+            <Button type="submit" icon="check" form="profile-form" loading={profileBusy()}>
               {t("common.save")}
             </Button>
           </>
@@ -466,6 +460,7 @@ export function ProfileRoute() {
             <Input
               value={profileName()}
               onInput={(e) => setProfileName(e.currentTarget.value)}
+              placeholder={t("common.namePlaceholder")}
               autocomplete="name"
             />
           </Field>
@@ -474,6 +469,7 @@ export function ProfileRoute() {
               type="email"
               value={profileEmail()}
               onInput={(e) => setProfileEmail(e.currentTarget.value)}
+              placeholder={t("login.emailPlaceholder")}
               autocomplete="email"
             />
           </Field>
@@ -486,6 +482,7 @@ export function ProfileRoute() {
                 type="password"
                 value={profilePassword()}
                 onInput={(e) => setProfilePassword(e.currentTarget.value)}
+                placeholder={t("login.passwordPlaceholder")}
                 autocomplete="current-password"
               />
             </Field>
@@ -502,10 +499,10 @@ export function ProfileRoute() {
         title={t("settings.changePassword")}
         footer={
           <>
-            <Button variant="secondary" onClick={closePassword}>
+            <Button variant="secondary" icon="x" onClick={closePassword}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" form="password-form" loading={passwordBusy()}>
+            <Button type="submit" icon="check" form="password-form" loading={passwordBusy()}>
               {t("common.save")}
             </Button>
           </>
@@ -517,6 +514,7 @@ export function ProfileRoute() {
               type="password"
               value={currentPassword()}
               onInput={(e) => setCurrentPassword(e.currentTarget.value)}
+              placeholder={t("login.passwordPlaceholder")}
               autocomplete="current-password"
             />
           </Field>
@@ -526,6 +524,7 @@ export function ProfileRoute() {
                 type={showNewPassword() ? "text" : "password"}
                 value={newPassword()}
                 onInput={(e) => setNewPassword(e.currentTarget.value)}
+                placeholder={t("login.passwordPlaceholder")}
                 autocomplete="new-password"
                 style={{ "padding-right": "2.5rem" }}
               />
@@ -544,6 +543,7 @@ export function ProfileRoute() {
               type={showNewPassword() ? "text" : "password"}
               value={confirmPassword()}
               onInput={(e) => setConfirmPassword(e.currentTarget.value)}
+              placeholder={t("settings.confirmPasswordPlaceholder")}
               autocomplete="new-password"
             />
           </Field>

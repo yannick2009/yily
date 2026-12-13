@@ -1,17 +1,12 @@
 import { createSignal, Show } from "solid-js";
 import { useNavigate } from "@solidjs/router";
 import { Button, Icon, Input } from "../components/ui";
-import { Field } from "../components/shared";
+import { CodeInput, Field } from "../components/shared";
 import { ApiError } from "../api/client";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
 import { cycleTheme, theme } from "../lib/theme";
 import { login, loginWithTOTP } from "../store";
-
-// Keep only digits so pasted codes with spaces or dashes are accepted.
-function normalizeCode(value: string): string {
-  return value.replace(/\D/g, "").slice(0, 6);
-}
 
 // LoginRoute displays the login form and handles password, TOTP second-factor
 // and passwordless authenticator-code authentication.
@@ -141,15 +136,7 @@ export function LoginRoute() {
 
             <Show when={codeVisible()}>
               <Field label={t("login.totpCode")}>
-                <Input
-                  value={code()}
-                  onInput={(e) => setCode(normalizeCode(e.currentTarget.value))}
-                  placeholder={t("login.totpPlaceholder")}
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  maxlength={6}
-                  autocomplete="one-time-code"
-                />
+                <CodeInput value={code()} onChange={setCode} autoFocus />
               </Field>
               <p class="-mt-2 text-xs text-ink-faint">{t("login.totpRequired")}</p>
             </Show>

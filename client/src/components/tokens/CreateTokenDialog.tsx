@@ -81,15 +81,15 @@ export function CreateTokenDialog(props: {
       footer={
         created() === null ? (
           <>
-            <Button variant="secondary" onClick={close}>
+            <Button variant="secondary" icon="x" onClick={close}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" form="create-token-form" loading={busy()}>
+            <Button type="submit" icon="plus" form="create-token-form" loading={busy()}>
               {t("tokens.create")}
             </Button>
           </>
         ) : (
-          <Button variant="secondary" onClick={close}>
+          <Button variant="secondary" icon="check" onClick={close}>
             {t("tokens.done")}
           </Button>
         )

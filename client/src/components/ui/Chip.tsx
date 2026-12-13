@@ -17,7 +17,7 @@ const SIZES: Record<ChipSize, string> = {
 const TONES: Record<ChipVariant, string> = {
   brand: "border-brand/40 bg-brand-subtle text-brand",
   success: "border-success/40 bg-success-subtle text-success",
-  warning: "border-warning/40 bg-warning-subtle text-warning",
+  warning: "border-warning/30 text-warning",
   danger: "border-danger/40 bg-danger-subtle text-danger",
   neutral: "border-line bg-surface-2 text-ink-muted",
 };

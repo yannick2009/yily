@@ -4,8 +4,16 @@ import { A, useNavigate, useParams } from "@solidjs/router";
 import { environments, projects, tags } from "../api";
 import { plural, t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { isInitialLoading } from "../lib/resources";
 import { Button, Chip, Icon, Input, Textarea } from "../components/ui";
-import { Dialog, EmptyState, Field } from "../components/shared";
+import {
+  ConfirmWordField,
+  CopyIdButton,
+  Dialog,
+  EmptyState,
+  Field,
+  Loading,
+} from "../components/shared";
 
 export function ProjectDetailRoute() {
   const params = useParams();
@@ -147,6 +155,8 @@ export function ProjectDetailRoute() {
   const [deleteBusy, setDeleteBusy] = createSignal(false);
   // Confirmation text for the environment delete dialog; reset on open/close.
   const [confirmEnvText, setConfirmEnvText] = createSignal("");
+  // The word to type to confirm a deletion ("Delete", "Supprimer", …).
+  const deleteWord = () => t("common.delete");
   createEffect(() => {
     deletingEnv();
     setConfirmEnvText("");
@@ -155,7 +165,7 @@ export function ProjectDetailRoute() {
   const confirmDeleteEnv = async () => {
     const d = deletingEnv();
     if (!d) return;
-    if (confirmEnvText().trim() !== d.name) return;
+    if (confirmEnvText().trim().toLowerCase() !== deleteWord().toLowerCase()) return;
     setDeleteBusy(true);
     try {
       await environments.remove(d.id);
@@ -183,11 +193,38 @@ export function ProjectDetailRoute() {
     }
   };
 
+  // Delete project. Confirmation requires typing the localized "Delete" word.
+  const [deletingProject, setDeletingProject] = createSignal(false);
+  const [confirmDeleteText, setConfirmDeleteText] = createSignal("");
+  const [projectDeleteBusy, setProjectDeleteBusy] = createSignal(false);
+  const deleteConfirmed = () =>
+    confirmDeleteText().trim().toLowerCase() === deleteWord().toLowerCase();
+
+  const openDeleteProject = () => {
+    setConfirmDeleteText("");
+    setError(null);
+    setDeletingProject(true);
+  };
+  const closeDeleteProject = () => {
+    setDeletingProject(false);
+    setConfirmDeleteText("");
+  };
+  const confirmDeleteProject = async () => {
+    if (!deleteConfirmed()) return;
+    setProjectDeleteBusy(true);
+    setError(null);
+    try {
+      await projects.remove(projectId());
+      navigate("/projects");
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setProjectDeleteBusy(false);
+    }
+  };
+
   return (
-    <Show
-      when={!projectRes.loading}
-      fallback={<p class="py-8 text-center text-sm text-ink-muted">{t("common.loading")}</p>}
-    >
+    <Show when={!isInitialLoading(projectRes)} fallback={<Loading />}>
       <Show
         when={project()}
         fallback={
@@ -216,6 +253,11 @@ export function ProjectDetailRoute() {
               fallback={
                 <div class="flex items-center gap-2">
                   <h1 class="text-2xl font-semibold tracking-tight">{project()!.name}</h1>
+                  <CopyIdButton
+                    id={project()!.id}
+                    name={project()!.name}
+                    class="text-ink-faint hover:bg-surface-2 hover:text-ink"
+                  />
                   <button
                     type="button"
                     onClick={startRename}
@@ -224,6 +266,14 @@ export function ProjectDetailRoute() {
                   >
                     <Icon name="pencil" size={15} />
                   </button>
+                  <button
+                    type="button"
+                    onClick={openDeleteProject}
+                    class="rounded-md p-1.5 text-ink-faint hover:bg-danger-subtle hover:text-danger"
+                    aria-label={t("common.deleteAria", { name: project()!.name })}
+                  >
+                    <Icon name="trash" size={15} />
+                  </button>
                 </div>
               }
             >
@@ -231,6 +281,7 @@ export function ProjectDetailRoute() {
                 ref={(el) => (renameInput = el)}
                 value={draft()}
                 onInput={(e) => setDraft(e.currentTarget.value)}
+                placeholder={t("projects.namePlaceholder")}
                 onKeyDown={onRenameKey}
                 onBlur={commitRename}
                 class="max-w-xs"
@@ -247,10 +298,7 @@ export function ProjectDetailRoute() {
                 </Button>
               </div>
 
-              <Show
-                when={!envs.loading}
-                fallback={<p class="text-sm text-ink-muted">{t("common.loading")}</p>}
-              >
+              <Show when={!isInitialLoading(envs)} fallback={<Loading compact />}>
                 <Show
                   when={envList().length > 0}
                   fallback={
@@ -293,6 +341,11 @@ export function ProjectDetailRoute() {
                               <span class="mr-2 text-xs text-ink-faint">
                                 {plural("project.variables", env.variable_count ?? 0)}
                               </span>
+                              <CopyIdButton
+                                id={env.id}
+                                name={env.name}
+                                class="text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100"
+                              />
                               <button
                                 type="button"
                                 class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100"
@@ -342,10 +395,7 @@ export function ProjectDetailRoute() {
                 </Button>
               </div>
 
-              <Show
-                when={!tagsRes.loading}
-                fallback={<p class="text-sm text-ink-muted">{t("common.loading")}</p>}
-              >
+              <Show when={!isInitialLoading(tagsRes)} fallback={<Loading compact />}>
                 <Show
                   when={tagList().length > 0}
                   fallback={
@@ -390,10 +440,10 @@ export function ProjectDetailRoute() {
           title={t("project.newEnvironment")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setEnvOpen(false)}>
+              <Button variant="secondary" icon="x" onClick={() => setEnvOpen(false)}>
                 {t("common.cancel")}
               </Button>
-              <Button type="submit" form="new-env-form" loading={envBusy()}>
+              <Button type="submit" icon="plus" form="new-env-form" loading={envBusy()}>
                 {t("project.createEnvironment")}
               </Button>
             </>
@@ -428,10 +478,10 @@ export function ProjectDetailRoute() {
           title={t("project.newTag")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setTagOpen(false)}>
+              <Button variant="secondary" icon="x" onClick={() => setTagOpen(false)}>
                 {t("common.cancel")}
               </Button>
-              <Button type="submit" form="new-tag-form" loading={tagBusy()}>
+              <Button type="submit" icon="plus" form="new-tag-form" loading={tagBusy()}>
                 {t("project.createTag")}
               </Button>
             </>
@@ -457,10 +507,10 @@ export function ProjectDetailRoute() {
           title={t("env.duplicateTitle")}
           footer={
             <>
-              <Button variant="secondary" onClick={closeClone}>
+              <Button variant="secondary" icon="x" onClick={closeClone}>
                 {t("common.cancel")}
               </Button>
-              <Button type="submit" form="clone-env-form" loading={cloneBusy()}>
+              <Button type="submit" icon="duplicate" form="clone-env-form" loading={cloneBusy()}>
                 {t("env.duplicate")}
               </Button>
             </>
@@ -502,14 +552,15 @@ export function ProjectDetailRoute() {
           title={t("project.deleteEnvironment")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setDeletingEnv(null)}>
+              <Button variant="secondary" icon="x" onClick={() => setDeletingEnv(null)}>
                 {t("common.cancel")}
               </Button>
               <Button
+                icon="trash"
                 variant="danger"
                 onClick={confirmDeleteEnv}
                 loading={deleteBusy()}
-                disabled={confirmEnvText().trim() !== (deletingEnv()?.name ?? "")}
+                disabled={confirmEnvText().trim().toLowerCase() !== deleteWord().toLowerCase()}
               >
                 {t("common.delete")}
               </Button>
@@ -521,16 +572,11 @@ export function ProjectDetailRoute() {
               name: deletingEnv()?.name ?? "",
             })}
           </p>
-          <div class="mt-4 space-y-1.5">
-            <span class="block text-sm font-medium text-ink">{t("common.confirmTypeName")}</span>
-            <code class="inline-block rounded-md bg-brand-subtle px-2 py-1 font-mono text-sm text-brand">
-              {deletingEnv()?.name ?? ""}
-            </code>
-            <Input
-              value={confirmEnvText()}
-              onInput={(e) => setConfirmEnvText(e.currentTarget.value)}
-            />
-          </div>
+          <ConfirmWordField
+            word={deleteWord()}
+            value={confirmEnvText()}
+            onInput={(v) => setConfirmEnvText(v)}
+          />
           <Show when={error()}>
             <p class="mt-3 text-sm text-danger">{error()}</p>
           </Show>
@@ -542,10 +588,15 @@ export function ProjectDetailRoute() {
           title={t("project.deleteTag")}
           footer={
             <>
-              <Button variant="secondary" onClick={() => setDeletingTag(null)}>
+              <Button variant="secondary" icon="x" onClick={() => setDeletingTag(null)}>
                 {t("common.cancel")}
               </Button>
-              <Button variant="danger" onClick={confirmDeleteTag} loading={deleteBusy()}>
+              <Button
+                variant="danger"
+                icon="trash"
+                onClick={confirmDeleteTag}
+                loading={deleteBusy()}
+              >
                 {t("common.delete")}
               </Button>
             </>
@@ -554,6 +605,40 @@ export function ProjectDetailRoute() {
           <p class="text-sm text-ink-muted">
             {t("project.deleteTagConfirm", { name: deletingTag()?.name ?? "" })}
           </p>
+          <Show when={error()}>
+            <p class="mt-3 text-sm text-danger">{error()}</p>
+          </Show>
+        </Dialog>
+
+        <Dialog
+          open={deletingProject()}
+          onClose={closeDeleteProject}
+          title={t("projects.deleteTitle")}
+          footer={
+            <>
+              <Button variant="secondary" icon="x" onClick={closeDeleteProject}>
+                {t("common.cancel")}
+              </Button>
+              <Button
+                icon="trash"
+                variant="danger"
+                onClick={confirmDeleteProject}
+                loading={projectDeleteBusy()}
+                disabled={!deleteConfirmed()}
+              >
+                {t("common.delete")}
+              </Button>
+            </>
+          }
+        >
+          <p class="text-sm text-ink-muted">
+            {t("projects.deleteConfirm", { name: project()?.name ?? "" })}
+          </p>
+          <ConfirmWordField
+            word={deleteWord()}
+            value={confirmDeleteText()}
+            onInput={(v) => setConfirmDeleteText(v)}
+          />
           <Show when={error()}>
             <p class="mt-3 text-sm text-danger">{error()}</p>
           </Show>

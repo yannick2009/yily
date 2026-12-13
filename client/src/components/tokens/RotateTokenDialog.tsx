@@ -64,15 +64,15 @@ export function RotateTokenDialog(props: {
       footer={
         rotated() === null ? (
           <>
-            <Button variant="secondary" onClick={props.onClose}>
+            <Button variant="secondary" icon="x" onClick={props.onClose}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" form="rotate-token-form" loading={busy()}>
+            <Button type="submit" icon="refresh" form="rotate-token-form" loading={busy()}>
               {t("tokens.rotate")}
             </Button>
           </>
         ) : (
-          <Button variant="secondary" onClick={props.onClose}>
+          <Button variant="secondary" icon="check" onClick={props.onClose}>
             {t("tokens.done")}
           </Button>
         )

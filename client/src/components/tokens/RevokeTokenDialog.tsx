@@ -42,10 +42,10 @@ export function RevokeTokenDialog(props: {
       title={t("tokens.revokeTitle")}
       footer={
         <>
-          <Button variant="secondary" onClick={props.onClose}>
+          <Button variant="secondary" icon="x" onClick={props.onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="danger" onClick={confirm} loading={busy()}>
+          <Button variant="danger" icon="trash" onClick={confirm} loading={busy()}>
             {t("tokens.revoke")}
           </Button>
         </>
