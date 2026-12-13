@@ -114,6 +114,16 @@ export function SettingsRoute() {
               <Icon name="globe-alt" size={18} />
             </a>
           </div>
+
+          <a
+            href="https://github.com/yannick2009/yily/issues/new"
+            target="_blank"
+            rel="noreferrer"
+            class="mt-3 inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-brand"
+          >
+            <Icon name="x-circle" size={15} />
+            {t("about.reportBug")}
+          </a>
         </div>
       </section>
 
