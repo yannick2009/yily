@@ -35,6 +35,54 @@ func Test_normalizedVersion(t *testing.T) {
 	}
 }
 
+func Test_updateAvailable(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		current string
+		tag     string
+		want    bool
+	}{
+		{"dev build sees any release as available", version.Dev, "v9.8.7", true},
+		{"empty current version sees any release as available", "", "v9.8.7", true},
+		{"newer release is available", "1.2.3", "v1.3.0", true},
+		{"same release is not available", "1.2.3", "v1.2.3", false},
+		{"older release is not available", "1.3.0", "v1.2.3", false},
+		{"newer prerelease is available", "1.0.0-rc.1", "v1.0.0-rc.2", true},
+		{"stable release is newer than prerelease", "1.0.0-rc.1", "v1.0.0", true},
+		{"invalid tag is never available", "1.2.3", "not-a-version", false},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			require.Equal(t, tc.want, updateAvailable(tc.current, tc.tag))
+		})
+	}
+}
+
+// versionEnvelope mirrors httputil.HTTPResponse[api.VersionResponse] so the
+// test can read the payload nested under "data".
+type versionEnvelope struct {
+	Status  int                 `json:"status"`
+	Message string              `json:"message"`
+	Data    api.VersionResponse `json:"data"`
+}
+
+func Test_VersionHandler_Get_ReturnsVersionAndDeployment(t *testing.T) {
+	h := &versionHandler{}
+
+	c, rec := newEchoContext(http.MethodGet, "/version")
+	require.NoError(t, h.Get(c))
+
+	require.Equal(t, http.StatusOK, rec.Code)
+	var env versionEnvelope
+	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &env))
+	require.Equal(t, version.Get().Number, env.Data.Version)
+	require.NotEmpty(t, env.Data.Deployment)
+}
+
 // updateEnvelope mirrors httputil.HTTPResponse[api.UpdateResponse] so the test
 // can read the payload nested under "data".
 type updateEnvelope struct {
@@ -62,6 +110,7 @@ func Test_VersionHandler_GetUpdate_MapsResponse(t *testing.T) {
 	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &env))
 	require.Equal(t, "9.8.7", env.Data.LatestVersion)
 	require.Contains(t, env.Data.ReleaseURL, "yannick2009/yily/tree/v9.8.7")
+	require.True(t, env.Data.UpdateAvailable, "dev builds still see newer releases")
 }
 
 // Test_VersionHandler_GetUpdate_Unavailable pins the graceful degradation when
@@ -82,6 +131,7 @@ func Test_VersionHandler_GetUpdate_Unavailable(t *testing.T) {
 	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &env))
 	require.Equal(t, "Update information unavailable", env.Message)
 	require.Empty(t, env.Data.LatestVersion)
+	require.False(t, env.Data.UpdateAvailable)
 }
 
 // Test_VersionHandler_GetUpdate_InvalidTag rejects an upstream tag that is not a
