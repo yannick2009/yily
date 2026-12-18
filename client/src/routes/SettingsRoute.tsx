@@ -5,7 +5,7 @@ import { Button, Icon, Input } from "../components/ui";
 import { Dialog } from "../components/shared";
 import { LANGUAGES, applyLang, lang, t, type LangCode } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
-import { formatVersion } from "../lib/version";
+import { formatVersion, isDevVersion } from "../lib/version";
 import { openUpdateDialog, serverVersion, updateInfo } from "../store";
 
 export function SettingsRoute() {
@@ -83,7 +83,9 @@ export function SettingsRoute() {
             </button>
           </p>
 
-          <Show when={updateInfo()?.update_available}>
+          <Show
+            when={updateInfo()?.update_available && !isDevVersion(serverVersion()?.version ?? "")}
+          >
             <button
               type="button"
               onClick={openUpdateDialog}

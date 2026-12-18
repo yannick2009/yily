@@ -2,11 +2,11 @@
 import { createMemo, Show } from "solid-js";
 import { A, useNavigate, type RouteSectionProps } from "@solidjs/router";
 import { t } from "../lib/i18n";
-import { formatVersion } from "../lib/version";
+import { formatVersion, isDevVersion } from "../lib/version";
 import { cycleTheme, theme } from "../lib/theme";
 import { UpdateDialog } from "../components/shared";
 import { Icon, type IconName } from "../components/ui/Icon";
-import { currentUser, logout, openUpdateDialog, updateInfo } from "../store";
+import { currentUser, logout, openUpdateDialog, serverVersion, updateInfo } from "../store";
 
 export function AppShell(props: RouteSectionProps) {
   const navigate = useNavigate();
@@ -75,7 +75,9 @@ export function AppShell(props: RouteSectionProps) {
           </A>
         </nav>
 
-        <Show when={updateInfo()?.update_available}>
+        <Show
+          when={updateInfo()?.update_available && !isDevVersion(serverVersion()?.version ?? "")}
+        >
           <div class="px-2 pb-2">
             <button
               type="button"
