@@ -12,6 +12,7 @@ export default defineConfig({
   plugins: lazyPlugins(() => [solid(), tailwindcss()]),
   test: {
     environment: "happy-dom",
+    isolate: false,
     coverage: {
       include: ["src/lib/**", "src/api/**"],
     },

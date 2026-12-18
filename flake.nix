@@ -78,12 +78,12 @@
         ];
 
         # go.mod targets Go 1.27.
-        buildGoModule = pkgs.buildGoModule.override { go = pkgs.go_1_27; };
+        buildGoModule = pkgs.buildGoModule;
 
         # Tools available in `nix develop`.
         devPkgs = with pkgs; [
           air
-          go_1_27
+          go
           golangci-lint
           hivemind
           just
@@ -133,7 +133,7 @@
           version = version;
           src = clientSrc;
           # Update after changing client/package-lock.json.
-          npmDepsHash = "sha256-K6znE9gnJIqV7Y3lFV0a3T8AUV3w9LbBJ6Cd0g+QMXo=";
+          npmDepsHash = "sha256-EKkWTiLYxYbpvhDSz0u73dTq+eawL+5TKN8q5fTdpLg=";
           npmInstallFlags = [ "--silent" ];
           installPhase = ''
             mkdir -p $out

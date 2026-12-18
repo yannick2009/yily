@@ -7,26 +7,29 @@
     "dev": "vp dev",
     "build": "tsc -b && vp build",
     "preview": "vp preview",
+    "lint": "vp check",
+    "lint:fix": "vp check --fix",
+    "format": "vp fmt",
     "test": "vp test run",
     "test:watch": "vp test watch",
     "test:coverage": "vp test run --coverage"
   },
   "dependencies": {
-    "@solidjs/router": "^1.0.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "solid-js": "^1.9.15",
-    "tailwindcss": "^4.3.3"
+    "@solidjs/router": "^1.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "solid-js": "^1.9.21",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "happy-dom": "^21.0.4",
     "typescript": "~7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0",
-    "vite-plugin-solid": "^2.11.14",
-    "vite-plus": "1.5.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plugin-solid": "^2.11.17",
+    "vite-plus": "1.11.1"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
   }
 }
