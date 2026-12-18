@@ -8,3 +8,4 @@ export { ValueGenerator } from "./ValueGenerator";
 export { RevealCountdown } from "./RevealCountdown";
 export { CopyIdButton } from "./CopyIdButton";
 export { ConfirmWordField } from "./ConfirmWordField";
+export { UpdateDialog } from "./UpdateDialog";

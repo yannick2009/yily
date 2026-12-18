@@ -150,9 +150,13 @@ export interface ChangePasswordInput {
 
 // --- Server metadata ---------------------------------------------------------
 
+// How the server is deployed, returned by GET /version.
+export type DeploymentKind = "docker" | "binary";
+
 // Server version returned by GET /version.
 export interface VersionInfo {
   version: string;
+  deployment?: DeploymentKind;
 }
 
 // Latest release information returned by GET /version/update.

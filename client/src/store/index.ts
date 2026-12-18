@@ -21,6 +21,20 @@ export const [serverVersion, setServerVersion] = createSignal<VersionInfo | null
 // Latest release information, loaded once after authentication.
 export const [updateInfo, setUpdateInfo] = createSignal<UpdateInfo | null>(null);
 
+// Whether the "how to update" dialog is open. It can be opened from the
+// sidebar indicator or from Settings > About.
+export const [updateDialogOpen, setUpdateDialogOpen] = createSignal(false);
+
+// openUpdateDialog shows the update instructions modal.
+export function openUpdateDialog(): void {
+  setUpdateDialogOpen(true);
+}
+
+// closeUpdateDialog hides the update instructions modal.
+export function closeUpdateDialog(): void {
+  setUpdateDialogOpen(false);
+}
+
 async function loadVersion(): Promise<void> {
   try {
     setServerVersion(await system.getVersion());
@@ -125,5 +139,6 @@ export async function logout(): Promise<void> {
   setCurrentUser(null);
   setServerVersion(null);
   setUpdateInfo(null);
+  setUpdateDialogOpen(false);
   clearCSRFToken();
 }

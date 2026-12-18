@@ -1,10 +1,12 @@
 // Main layout: sidebar navigation + content area rendering the route children.
-import { createMemo } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { A, useNavigate, type RouteSectionProps } from "@solidjs/router";
 import { t } from "../lib/i18n";
+import { formatVersion } from "../lib/version";
 import { cycleTheme, theme } from "../lib/theme";
+import { UpdateDialog } from "../components/shared";
 import { Icon, type IconName } from "../components/ui/Icon";
-import { currentUser, logout } from "../store";
+import { currentUser, logout, openUpdateDialog, updateInfo } from "../store";
 
 export function AppShell(props: RouteSectionProps) {
   const navigate = useNavigate();
@@ -73,6 +75,26 @@ export function AppShell(props: RouteSectionProps) {
           </A>
         </nav>
 
+        <Show when={updateInfo()?.update_available}>
+          <div class="px-2 pb-2">
+            <button
+              type="button"
+              onClick={openUpdateDialog}
+              class="flex w-full items-center gap-2.5 rounded-lg border border-brand/40 bg-brand-subtle px-3 py-2 text-left transition-colors hover:border-brand"
+            >
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand text-on-brand">
+                <Icon name="download" size={14} />
+              </span>
+              <span class="min-w-0 flex-1 text-xs font-medium leading-4 text-brand">
+                {t("about.updateAvailable", {
+                  version: formatVersion(updateInfo()!.latest_version),
+                })}
+              </span>
+              <Icon name="chevron-right" size={13} class="shrink-0 text-brand" />
+            </button>
+          </div>
+        </Show>
+
         <div class="border-t border-line p-2">
           <div class="space-y-1">
             <A
@@ -130,6 +152,8 @@ export function AppShell(props: RouteSectionProps) {
       <main class="flex-1 overflow-y-auto">
         <div class="mx-auto w-full max-w-5xl px-6 py-8">{props.children}</div>
       </main>
+
+      <UpdateDialog />
     </div>
   );
 }
