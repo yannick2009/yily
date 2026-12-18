@@ -192,7 +192,8 @@ commands that have been verified against a real instance.
 Official SDKs are available to integrate Yily into your applications:
 
 - **JavaScript / TypeScript** : [`yily-sdk-js`](https://www.npmjs.com/package/yily-sdk-js) on npm
-- **Go** : [`yily-sdk-go`](https://github.com/yannick2009/yily-sdk-go) on GitHub
+- **Python** : [`yily`](https://pypi.org/project/yily/) on PyPI
+- **Go** : [`yily-sdk-go`](https://pkg.go.dev/github.com/yannick2009/yily-sdk-go) on pkg.go.dev
 
 ## Development environment
 
