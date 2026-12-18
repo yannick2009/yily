@@ -15,7 +15,7 @@
   <a href="https://github.com/yannick2009/yily/pkgs/container/yily"><img src="https://img.shields.io/badge/docker-ghcr.io%2Fyannick2009%2Fyily-2496ED" alt="Docker image"></a>
   <a href="https://github.com/yannick2009/yily/stargazers"><img src="https://img.shields.io/github/stars/yannick2009/yily?color=8338EC" alt="GitHub stars"></a>
   <a href="https://github.com/yannick2009/yily/releases"><img src="https://img.shields.io/badge/status-beta-8338EC" alt="Status"></a>
-  <a href="CONTRIBUTING.MD"><img src="https://img.shields.io/badge/contributions-welcome-8338EC" alt="Contributions welcome"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-8338EC" alt="Contributions welcome"></a>
 </p>
 
 [**Yily**](https://yily.dev) is a lightweight and fast **open-source secret management application** designed to help you securely store and manage sensitive information such as API keys, passwords, tokens, and other secrets.
@@ -26,7 +26,7 @@ Yily aims to provide a good balance between **simplicity, performance, security,
 
 The project is still in its **early stages of development**, and the goal is to build it together with the open-source community. Contributions, ideas, feedback, and discussions are very welcome.
 
-If you are interested in contributing, please check out the [contributing guidelines](CONTRIBUTING.MD) and feel free to open an issue or submit a pull request.
+If you are interested in contributing, please check out the [contributing guidelines](CONTRIBUTING.md) and feel free to open an issue or submit a pull request.
 
 ## Technologies Used
 
