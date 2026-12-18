@@ -78,12 +78,12 @@
         ];
 
         # go.mod targets Go 1.27.
-        buildGoModule = pkgs.buildGoModule.override { go = pkgs.go_1_27; };
+        buildGoModule = pkgs.buildGoModule;
 
         # Tools available in `nix develop`.
         devPkgs = with pkgs; [
           air
-          go_1_27
+          go
           golangci-lint
           hivemind
           just
