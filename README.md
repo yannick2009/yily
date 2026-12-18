@@ -137,7 +137,7 @@ set +a
 ./yily
 ```
 
-The server listens on `http://localhost:52015`. Its SQLite database is created in `instance/` under the working directory. On first launch, complete setup using the `YILY_SETUP_TOKEN` from `yily.env`. To upgrade, extract the new archive elsewhere and copy `yily` and `dist/` into the existing directory, keeping `instance/` and `yily.env`. If a `dist/` directory is read-only (older archives), run `chmod -R u+w dist` first. For a long-running service, run it under systemd or another process manager with the extracted directory as `WorkingDirectory`.
+The server listens on `http://localhost:52015`. Its SQLite database is created in `instance/` under the working directory. On first launch, complete setup using the `YILY_SETUP_TOKEN` from `yily.env`. To upgrade, extract the new archive elsewhere and copy `yily` and `dist/` into the existing directory, keeping `instance/` and `yily.env`. If a `dist/` directory is read-only (older archives), run `chmod -R u+w dist` first. For a long-running service, keep the process alive with your process manager of choice, using the extracted directory as its working directory.
 
 ### CLI
 
