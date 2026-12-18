@@ -14,6 +14,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/yannick2009/yily/internal/api"
+	"github.com/yannick2009/yily/internal/deployment"
 	"github.com/yannick2009/yily/internal/httputil"
 	"github.com/yannick2009/yily/internal/version"
 	"golang.org/x/mod/semver"
@@ -55,7 +56,8 @@ func NewVersionHandlerWithClient(client *http.Client) VersionHandler {
 // Get handles GET /version.
 func (h *versionHandler) Get(c *echo.Context) error {
 	return httputil.NewHTTPResponse(c, http.StatusOK, "Version retrieved successfully", api.VersionResponse{
-		Version: version.Get().Number,
+		Version:    version.Get().Number,
+		Deployment: string(deployment.Current()),
 	})
 }
 
@@ -66,14 +68,26 @@ func (h *versionHandler) GetUpdate(c *echo.Context) error {
 		return httputil.NewHTTPResponse(c, http.StatusOK, "Update information unavailable", api.UpdateResponse{})
 	}
 
-	current := normalizedVersion(version.Get().Number)
-	latest := normalizedVersion(tag)
-
 	return httputil.NewHTTPResponse(c, http.StatusOK, "Update information retrieved successfully", api.UpdateResponse{
 		LatestVersion:   strings.TrimPrefix(tag, "v"),
 		ReleaseURL:      fmt.Sprintf("https://github.com/%s/tree/%s", updateRepository, url.PathEscape(tag)),
-		UpdateAvailable: current != "" && semver.Compare(latest, current) > 0,
+		UpdateAvailable: updateAvailable(version.Get().Number, tag),
 	})
+}
+
+// updateAvailable reports whether tag is a newer release than currentVersion.
+// Development builds have no comparable release version, so any published
+// release counts as available for them.
+func updateAvailable(currentVersion, tag string) bool {
+	latest := normalizedVersion(tag)
+	if latest == "" {
+		return false
+	}
+	current := normalizedVersion(currentVersion)
+	if current == "" {
+		return true
+	}
+	return semver.Compare(latest, current) > 0
 }
 
 // latestTag returns the latest tag from the GitHub API for the update repository, using a cached value if available and not expired.

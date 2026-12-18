@@ -5,7 +5,8 @@ import { Button, Icon, Input } from "../components/ui";
 import { Dialog } from "../components/shared";
 import { LANGUAGES, applyLang, lang, t, type LangCode } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
-import { serverVersion, updateInfo } from "../store";
+import { formatVersion, isDevVersion } from "../lib/version";
+import { openUpdateDialog, serverVersion, updateInfo } from "../store";
 
 export function SettingsRoute() {
   const [clearAllOpen, setClearAllOpen] = createSignal(false);
@@ -15,11 +16,7 @@ export function SettingsRoute() {
   const [projectsRes, { refetch }] = createResource(() => projects.list());
 
   // Local builds use the server's dev version; releases use the VERSION value.
-  const versionLabel = () => {
-    const version = serverVersion()?.version;
-    if (!version) return "…";
-    return version === "1.3.0-dev" || version.startsWith("v") ? version : `v${version}`;
-  };
+  const versionLabel = () => formatVersion(serverVersion()?.version ?? "") || "…";
 
   // Whether there are any projects to delete; used to disable the "Delete All" button.
   const hasProjects = () => (projectsRes() ?? []).length > 0;
@@ -71,25 +68,37 @@ export function SettingsRoute() {
         <div class="mt-4 flex flex-col items-center text-center">
           <img src="/logo.svg" alt="Yily" class="h-16 w-auto" />
           <p class="mt-2 text-sm text-ink-muted">{t("about.tagline")}</p>
-          <p class="mt-1 text-xs text-ink-faint">
-            {versionLabel()} · {t("about.licenseValue")}
+          <p class="mt-1 flex items-center gap-1.5 text-xs text-ink-faint">
+            <span>
+              {versionLabel()} · {t("about.licenseValue")}
+            </span>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={openUpdateDialog}
+              class="inline-flex items-center gap-1 text-brand hover:underline"
+            >
+              <Icon name="refresh" size={12} />
+              {t("update.howTo")}
+            </button>
           </p>
 
-          <Show when={updateInfo()?.update_available}>
-            <a
-              href={updateInfo()!.release_url}
-              target="_blank"
-              rel="noreferrer"
-              class="group mt-1 inline-flex items-center gap-1.5 text-xs text-ink-muted transition-colors hover:text-brand"
+          <Show
+            when={updateInfo()?.update_available && !isDevVersion(serverVersion()?.version ?? "")}
+          >
+            <button
+              type="button"
+              onClick={openUpdateDialog}
+              class="group mt-2 inline-flex items-center gap-1 rounded-md border border-brand/40 bg-brand-subtle px-2 py-0.5 text-xs font-medium text-brand transition-colors hover:border-brand"
             >
               <span class="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-              {t("about.updateAvailable", { version: `v${updateInfo()!.latest_version}` })}
+              {t("about.updateAvailable", { version: formatVersion(updateInfo()!.latest_version) })}
               <Icon
                 name="chevron-right"
-                size={13}
-                class="text-brand transition-transform group-hover:translate-x-0.5"
+                size={12}
+                class="transition-transform group-hover:translate-x-0.5"
               />
-            </a>
+            </button>
           </Show>
 
           <div class="mt-4 flex items-center gap-1">

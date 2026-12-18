@@ -172,6 +172,26 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "Report a bug",
     "about.licenseValue": "MIT License",
     "about.updateAvailable": "Version {version} is available",
+    "update.howTo": "How to update",
+    "update.title": "How to update Yily",
+    "update.availableSummary": "Version {latest} is available. You are running {current}.",
+    "update.currentSummary": "You are running {current}.",
+    "update.detected": "Detected configuration: {method}",
+    "update.backupHint":
+      "Back up your data before updating: instance/ for the server binary, or the yily-data volume for Docker. Your secrets stay encrypted with YILY_MASTER_KEY, which must not change.",
+    "update.upgradeGuide": "Upgrade guide",
+    "update.releaseNotes": "Release notes",
+    "update.method.docker": "Docker",
+    "update.method.binary": "Binary",
+    "update.steps.docker":
+      "Pull the new image and recreate the container. The data volume and environment file are kept.",
+    "update.steps.compose":
+      "Update the image tag in docker-compose.yml, then pull the new image and recreate the container. The data volume and environment file are kept.",
+    "update.composeImageHint": "First set the image in docker-compose.yml:",
+    "update.steps.binary":
+      "Download the new release, stop the server, replace the binary and web client, then start it again. Keep instance/ and yily.env.",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     // projects
     "projects.subtitle": "Organize your secrets into projects.",
     "projects.new": "New project",
@@ -598,6 +618,27 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "Signaler un bug",
     "about.licenseValue": "Licence MIT",
     "about.updateAvailable": "La version {version} est disponible",
+    "update.howTo": "Comment mettre à jour",
+    "update.title": "Mettre à jour Yily",
+    "update.availableSummary":
+      "La version {latest} est disponible. Vous utilisez la version {current}.",
+    "update.currentSummary": "Vous utilisez la version {current}.",
+    "update.detected": "Configuration détectée : {method}",
+    "update.backupHint":
+      "Sauvegardez vos données avant de mettre à jour : instance/ pour le binaire serveur, ou le volume yily-data pour Docker. Vos secrets restent chiffrés avec YILY_MASTER_KEY, qui ne doit pas changer.",
+    "update.upgradeGuide": "Guide de mise à jour",
+    "update.releaseNotes": "Notes de version",
+    "update.method.docker": "Docker",
+    "update.method.binary": "Binaire",
+    "update.steps.docker":
+      "Téléchargez la nouvelle image et recréez le conteneur. Le volume de données et le fichier d'environnement sont conservés.",
+    "update.steps.compose":
+      "Mettez à jour le tag de l'image dans docker-compose.yml, puis téléchargez la nouvelle image et recréez le conteneur. Le volume de données et le fichier d'environnement sont conservés.",
+    "update.composeImageHint": "Définissez d'abord l'image dans docker-compose.yml :",
+    "update.steps.binary":
+      "Téléchargez la nouvelle version, arrêtez le serveur, remplacez le binaire et le client web, puis redémarrez-le. Conservez instance/ et yily.env.",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "Organisez vos secrets en projets.",
     "projects.new": "Nouveau projet",
     "projects.namePlaceholder": "ex. Acme Web",
@@ -1027,6 +1068,26 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "Informar de un error",
     "about.licenseValue": "Licencia MIT",
     "about.updateAvailable": "La versión {version} está disponible",
+    "update.howTo": "Cómo actualizar",
+    "update.title": "Cómo actualizar Yily",
+    "update.availableSummary": "La versión {latest} está disponible. Estás ejecutando {current}.",
+    "update.currentSummary": "Estás ejecutando {current}.",
+    "update.detected": "Configuración detectada: {method}",
+    "update.backupHint":
+      "Haz una copia de seguridad de tus datos antes de actualizar: instance/ para el binario del servidor, o el volumen yily-data para Docker. Tus secretos siguen cifrados con YILY_MASTER_KEY, que no debe cambiar.",
+    "update.upgradeGuide": "Guía de actualización",
+    "update.releaseNotes": "Notas de la versión",
+    "update.method.docker": "Docker",
+    "update.method.binary": "Binario",
+    "update.steps.docker":
+      "Descarga la nueva imagen y recrea el contenedor. El volumen de datos y el archivo de entorno se conservan.",
+    "update.steps.compose":
+      "Actualiza la etiqueta de la imagen en docker-compose.yml, descarga la nueva imagen y recrea el contenedor. El volumen de datos y el archivo de entorno se conservan.",
+    "update.composeImageHint": "Primero define la imagen en docker-compose.yml:",
+    "update.steps.binary":
+      "Descarga la nueva versión, detén el servidor, sustituye el binario y el cliente web, y vuelve a iniciarlo. Conserva instance/ y yily.env.",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "Organiza tus secretos en proyectos.",
     "projects.new": "Nuevo proyecto",
     "projects.namePlaceholder": "p. ej. Acme Web",
@@ -1458,6 +1519,26 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "Fehler melden",
     "about.licenseValue": "MIT-Lizenz",
     "about.updateAvailable": "Version {version} ist verfügbar",
+    "update.howTo": "So aktualisieren",
+    "update.title": "Yily aktualisieren",
+    "update.availableSummary": "Version {latest} ist verfügbar. Du verwendest {current}.",
+    "update.currentSummary": "Du verwendest {current}.",
+    "update.detected": "Erkannte Konfiguration: {method}",
+    "update.backupHint":
+      "Sichere deine Daten vor dem Update: instance/ beim Server-Binary oder das Volume yily-data bei Docker. Deine Secrets bleiben mit YILY_MASTER_KEY verschlüsselt, das sich nicht ändern darf.",
+    "update.upgradeGuide": "Aktualisierungsanleitung",
+    "update.releaseNotes": "Versionshinweise",
+    "update.method.docker": "Docker",
+    "update.method.binary": "Binary",
+    "update.steps.docker":
+      "Ziehe das neue Image und erstelle den Container neu. Datenvolume und Umgebungsdatei bleiben erhalten.",
+    "update.steps.compose":
+      "Aktualisiere das Image-Tag in docker-compose.yml, ziehe das neue Image und erstelle den Container neu. Datenvolume und Umgebungsdatei bleiben erhalten.",
+    "update.composeImageHint": "Setze zuerst das Image in docker-compose.yml:",
+    "update.steps.binary":
+      "Lade die neue Version herunter, stoppe den Server, ersetze Binary und Web-Client und starte ihn dann wieder. Behalte instance/ und yily.env.",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "Organisiere deine Geheimnisse in Projekten.",
     "projects.new": "Neues Projekt",
     "projects.namePlaceholder": "z. B. Acme Web",
@@ -1889,6 +1970,27 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "Segnala un bug",
     "about.licenseValue": "Licenza MIT",
     "about.updateAvailable": "La versione {version} è disponibile",
+    "update.howTo": "Come aggiornare",
+    "update.title": "Come aggiornare Yily",
+    "update.availableSummary":
+      "La versione {latest} è disponibile. Stai utilizzando la versione {current}.",
+    "update.currentSummary": "Stai utilizzando la versione {current}.",
+    "update.detected": "Configurazione rilevata: {method}",
+    "update.backupHint":
+      "Esegui un backup dei dati prima dell'aggiornamento: instance/ per il binario del server o il volume yily-data per Docker. I segreti restano cifrati con YILY_MASTER_KEY, che non deve cambiare.",
+    "update.upgradeGuide": "Guida all'aggiornamento",
+    "update.releaseNotes": "Note di rilascio",
+    "update.method.docker": "Docker",
+    "update.method.binary": "Binario",
+    "update.steps.docker":
+      "Scarica la nuova immagine e ricrea il contenitore. Il volume dei dati e il file di ambiente vengono conservati.",
+    "update.steps.compose":
+      "Aggiorna il tag dell'immagine in docker-compose.yml, scarica la nuova immagine e ricrea il contenitore. Il volume dei dati e il file di ambiente vengono conservati.",
+    "update.composeImageHint": "Imposta prima l'immagine in docker-compose.yml:",
+    "update.steps.binary":
+      "Scarica la nuova versione, arresta il server, sostituisci il binario e il client web, poi riavvialo. Conserva instance/ e yily.env.",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "Organizza i tuoi segreti in progetti.",
     "projects.new": "Nuovo progetto",
     "projects.namePlaceholder": "es. Acme Web",
@@ -2317,6 +2419,27 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "Reportar um bug",
     "about.licenseValue": "Licença MIT",
     "about.updateAvailable": "A versão {version} está disponível",
+    "update.howTo": "Como atualizar",
+    "update.title": "Como atualizar o Yily",
+    "update.availableSummary":
+      "A versão {latest} está disponível. Está a executar a versão {current}.",
+    "update.currentSummary": "Está a executar a versão {current}.",
+    "update.detected": "Configuração detetada: {method}",
+    "update.backupHint":
+      "Faça uma cópia de segurança dos seus dados antes de atualizar: instance/ para o binário do servidor, ou o volume yily-data para Docker. Os seus segredos continuam encriptados com YILY_MASTER_KEY, que não deve ser alterada.",
+    "update.upgradeGuide": "Guia de atualização",
+    "update.releaseNotes": "Notas da versão",
+    "update.method.docker": "Docker",
+    "update.method.binary": "Binário",
+    "update.steps.docker":
+      "Descarregue a nova imagem e recrie o contentor. O volume de dados e o ficheiro de ambiente são mantidos.",
+    "update.steps.compose":
+      "Atualize a tag da imagem no docker-compose.yml, descarregue a nova imagem e recrie o contentor. O volume de dados e o ficheiro de ambiente são mantidos.",
+    "update.composeImageHint": "Defina primeiro a imagem no docker-compose.yml:",
+    "update.steps.binary":
+      "Descarregue a nova versão, pare o servidor, substitua o binário e o cliente web e volte a iniciá-lo. Mantenha instance/ e yily.env.",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "Organize seus segredos em projetos.",
     "projects.new": "Novo projeto",
     "projects.namePlaceholder": "ex. Acme Web",
@@ -2742,6 +2865,26 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "Сообщить об ошибке",
     "about.licenseValue": "Лицензия MIT",
     "about.updateAvailable": "Доступна версия {version}",
+    "update.howTo": "Как обновить",
+    "update.title": "Как обновить Yily",
+    "update.availableSummary": "Доступна версия {latest}. У вас установлена версия {current}.",
+    "update.currentSummary": "У вас установлена версия {current}.",
+    "update.detected": "Обнаруженная конфигурация: {method}",
+    "update.backupHint":
+      "Перед обновлением сделайте резервную копию данных: instance/ для серверного бинарника или том yily-data для Docker. Ваши секреты остаются зашифрованными с помощью YILY_MASTER_KEY, который нельзя менять.",
+    "update.upgradeGuide": "Руководство по обновлению",
+    "update.releaseNotes": "Примечания к выпуску",
+    "update.method.docker": "Docker",
+    "update.method.binary": "Бинарник",
+    "update.steps.docker":
+      "Загрузите новый образ и пересоздайте контейнер. Том данных и файл окружения сохраняются.",
+    "update.steps.compose":
+      "Обновите тег образа в docker-compose.yml, загрузите новый образ и пересоздайте контейнер. Том данных и файл окружения сохраняются.",
+    "update.composeImageHint": "Сначала укажите образ в docker-compose.yml:",
+    "update.steps.binary":
+      "Загрузите новый выпуск, остановите сервер, замените бинарник и веб-клиент, затем снова запустите его. Сохраните instance/ и yily.env.",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "Организуйте свои секреты в проекты.",
     "projects.new": "Новый проект",
     "projects.namePlaceholder": "напр. Acme Web",
@@ -3169,6 +3312,25 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "报告错误",
     "about.licenseValue": "MIT 许可证",
     "about.updateAvailable": "版本 {version} 可用",
+    "update.howTo": "如何更新",
+    "update.title": "如何更新 Yily",
+    "update.availableSummary": "版本 {latest} 已可用。当前运行版本为 {current}。",
+    "update.currentSummary": "当前运行版本为 {current}。",
+    "update.detected": "检测到的配置：{method}",
+    "update.backupHint":
+      "更新前请备份数据：服务器二进制使用 instance/，Docker 使用 yily-data 卷。密钥仍使用 YILY_MASTER_KEY 加密，该密钥不能更改。",
+    "update.upgradeGuide": "升级指南",
+    "update.releaseNotes": "发行说明",
+    "update.method.docker": "Docker",
+    "update.method.binary": "二进制",
+    "update.steps.docker": "拉取新镜像并重新创建容器。数据卷和环境文件会保留。",
+    "update.steps.compose":
+      "更新 docker-compose.yml 中的镜像标签，然后拉取新镜像并重新创建容器。数据卷和环境文件会保留。",
+    "update.composeImageHint": "首先在 docker-compose.yml 中设置镜像：",
+    "update.steps.binary":
+      "下载新版本，停止服务器，替换二进制文件和 Web 客户端，然后重新启动。保留 instance/ 和 yily.env。",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "将您的密钥组织到项目中。",
     "projects.new": "新建项目",
     "projects.namePlaceholder": "例如：Acme Web",
@@ -3581,6 +3743,27 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "バグを報告",
     "about.licenseValue": "MITライセンス",
     "about.updateAvailable": "バージョン {version} が利用可能です",
+    "update.howTo": "更新方法",
+    "update.title": "Yily の更新方法",
+    "update.availableSummary":
+      "バージョン {latest} が利用可能です。現在 {current} を実行しています。",
+    "update.currentSummary": "現在 {current} を実行しています。",
+    "update.detected": "検出された構成: {method}",
+    "update.backupHint":
+      "更新前にデータをバックアップしてください：サーバーバイナリは instance/、Docker は yily-data ボリュームです。シークレットは YILY_MASTER_KEY で暗号化されたままで、このキーは変更しないでください。",
+    "update.upgradeGuide": "アップグレードガイド",
+    "update.releaseNotes": "リリースノート",
+    "update.method.docker": "Docker",
+    "update.method.binary": "バイナリ",
+    "update.steps.docker":
+      "新しいイメージを取得してコンテナを再作成します。データボリュームと環境ファイルは保持されます。",
+    "update.steps.compose":
+      "docker-compose.yml のイメージタグを更新してから、新しいイメージを取得してコンテナを再作成します。データボリュームと環境ファイルは保持されます。",
+    "update.composeImageHint": "まず docker-compose.yml にイメージを設定します:",
+    "update.steps.binary":
+      "新しいリリースをダウンロードし、サーバーを停止してバイナリと Web クライアントを置き換え、再起動します。instance/ と yily.env は保持してください。",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "シークレットをプロジェクトに整理します。",
     "projects.new": "新しいプロジェクト",
     "projects.namePlaceholder": "例：Acme Web",
@@ -4003,6 +4186,27 @@ const messages: Record<LangCode, Messages> = {
     "about.reportBug": "버그 신고",
     "about.licenseValue": "MIT 라이선스",
     "about.updateAvailable": "버전 {version}을(를) 사용할 수 있습니다",
+    "update.howTo": "업데이트 방법",
+    "update.title": "Yily 업데이트 방법",
+    "update.availableSummary":
+      "버전 {latest}을(를) 사용할 수 있습니다. 현재 {current}을(를) 실행 중입니다.",
+    "update.currentSummary": "현재 {current}을(를) 실행 중입니다.",
+    "update.detected": "감지된 구성: {method}",
+    "update.backupHint":
+      "업데이트 전에 데이터를 백업하세요: 서버 바이너리는 instance/, Docker는 yily-data 볼륨입니다. 비밀은 YILY_MASTER_KEY로 계속 암호화되며 이 키는 변경하면 안 됩니다.",
+    "update.upgradeGuide": "업그레이드 가이드",
+    "update.releaseNotes": "릴리스 노트",
+    "update.method.docker": "Docker",
+    "update.method.binary": "바이너리",
+    "update.steps.docker":
+      "새 이미지를 받아 컨테이너를 다시 생성합니다. 데이터 볼륨과 환경 파일은 유지됩니다.",
+    "update.steps.compose":
+      "docker-compose.yml에서 이미지 태그를 업데이트한 뒤 새 이미지를 받아 컨테이너를 다시 생성합니다. 데이터 볼륨과 환경 파일은 유지됩니다.",
+    "update.composeImageHint": "먼저 docker-compose.yml에 이미지를 설정하세요:",
+    "update.steps.binary":
+      "새 릴리스를 다운로드하고 서버를 중지한 뒤 바이너리와 웹 클라이언트를 교체하고 다시 시작합니다. instance/와 yily.env는 유지하세요.",
+    "update.dockerCompose": "Docker Compose",
+    "update.dockerRun": "docker run",
     "projects.subtitle": "시크릿을 프로젝트로 정리하세요.",
     "projects.new": "새 프로젝트",
     "projects.namePlaceholder": "예: Acme Web",

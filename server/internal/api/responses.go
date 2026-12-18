@@ -55,7 +55,8 @@ type CreateTagResponse struct {
 
 // VersionResponse is the server version exposed by GET /version.
 type VersionResponse struct {
-	Version string `json:"version"`
+	Version    string `json:"version"`
+	Deployment string `json:"deployment"` // Deployment is how the server is deployed (docker, binary).
 }
 
 // UpdateResponse is the latest available release exposed by GET /version/update.

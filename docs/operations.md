@@ -9,6 +9,24 @@ binary**.
 > write a secret, backup, restore, reveal), so the procedure below is known to
 > work, not just written down.
 
+## Running the server binary
+
+Run the binary from the directory that contains `yily`, `dist/`, `instance/`
+and `yily.env`. Load the environment file first so `YILY_MASTER_KEY` is
+exported, then start the server:
+
+```bash
+set -a
+. ./yily.env
+set +a
+./yily
+```
+
+The server listens on `http://localhost:52015`. Stop it with `Ctrl+C` (or send
+`SIGTERM` to the process). For a long-running service, keep the process alive
+with your process manager of choice, using the extracted directory as its
+working directory.
+
 ## 1. What must be backed up
 
 Yily stores all of its state in a single SQLite database. That database, and
@@ -55,9 +73,7 @@ Stop the server, then copy the entire `instance/` directory. Permissions
 **Server binary** (run from the directory that contains `instance/`):
 
 ```bash
-# stop the server (systemd, air, hivemind, …)
-systemctl stop yily        # example: use your own process manager
-
+# stop the server (Ctrl+C in its terminal, or send SIGTERM to the process)
 cp -a instance/ "backups/instance-$(date +%F)"
 ```
 
@@ -119,6 +135,10 @@ chmod 600 instance/database.db
 # chown -R yily:yily instance
 
 # start the server again with the SAME YILY_MASTER_KEY
+set -a
+. ./yily.env
+set +a
+./yily
 ```
 
 If you backed up with `sqlite3 .backup` (a single file), restore it directly:
@@ -173,13 +193,13 @@ deployment) or the image tag (Docker).
 
 ### 5.1 Server binary
 
-Set the version you are upgrading to, then run:
+Set the version you are upgrading to, then run these commands from the
+directory that contains `yily`, `dist/`, `instance/` and `yily.env`:
 
 ```bash
 VERSION=1.0.0-rc.1   # the version, without the leading `v`
 
-# stop the server
-systemctl stop yily
+# stop the server (Ctrl+C in its terminal, or send SIGTERM to the process)
 
 # extract the new release elsewhere and copy the new files over the old ones
 curl -fsSLO "https://github.com/yannick2009/yily/releases/download/v${VERSION}/yily_${VERSION}_linux_amd64.tar.gz"
@@ -192,8 +212,11 @@ chmod -R u+w "yily_${VERSION}_linux_amd64/dist"   # older archives ship a read-o
 cp "yily_${VERSION}_linux_amd64/yily" .
 cp -r "yily_${VERSION}_linux_amd64/dist/" dist/
 
-# instance/ and yily.env are left in place
-systemctl start yily
+# instance/ and yily.env are left in place — start the server again
+set -a
+. ./yily.env
+set +a
+./yily
 ```
 
 ### 5.2 Docker
@@ -218,7 +241,9 @@ Because the data never moves, rollback is just "point back at the previous
 version" and start:
 
 ```bash
-# server binary: restore the previous yily + dist/ (keep instance/ and yily.env)
+# server binary: restore the previous yily + dist/, then start it with:
+# set -a; . ./yily.env; set +a; ./yily
+
 # Docker: put the previous tag back in docker-compose.yml
 docker compose up -d yily
 ```

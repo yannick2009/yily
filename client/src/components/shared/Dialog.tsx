@@ -11,6 +11,7 @@ export function Dialog(props: {
   title: string;
   children: JSX.Element;
   footer?: JSX.Element;
+  size?: "md" | "lg";
 }) {
   let panel: HTMLDivElement | undefined;
 
@@ -43,7 +44,7 @@ export function Dialog(props: {
             role="dialog"
             aria-modal="true"
             aria-label={props.title}
-            class="relative my-8 w-full max-w-md rounded-xl border border-line bg-surface p-5 shadow-2xl"
+            class={`relative my-8 w-full ${props.size === "lg" ? "max-w-2xl" : "max-w-md"} rounded-xl border border-line bg-surface p-5 shadow-2xl`}
           >
             <div class="mb-4 flex items-center justify-between">
               <h2 class="text-lg font-semibold text-ink">{props.title}</h2>
