@@ -71,26 +71,25 @@ export function VariablesTable(props: {
                   </td>
                   <td class="py-3 pr-4 align-top">
                     <div class="flex items-center gap-2">
-                      <Show when={!v.active}>
-                        <Chip variant="warning" class="shrink-0">
-                          {t("variable.needsValue")}
-                        </Chip>
-                      </Show>
-                      <code
-                        class={[
-                          "min-w-0 flex-1 truncate font-mono text-sm",
-                          v.active ? "text-ink-muted" : "text-ink-faint",
-                        ].join(" ")}
-                        title={revealed() ? currentValue() || undefined : undefined}
+                      <Show
+                        when={v.active}
+                        fallback={
+                          <Chip variant="warning" class="shrink-0">
+                            {t("variable.needsValue")}
+                          </Chip>
+                        }
                       >
-                        {!v.active
-                          ? "– – – – –"
-                          : revealed()
+                        <code
+                          class="min-w-0 flex-1 truncate font-mono text-sm text-ink-muted"
+                          title={revealed() ? currentValue() || undefined : undefined}
+                        >
+                          {revealed()
                             ? truncateMiddle(currentValue() || t("env.noValue"))
                             : "••••••••••"}
-                      </code>
-                      <Show when={revealed() && remaining() > 0}>
-                        <RevealCountdown seconds={remaining()} />
+                        </code>
+                        <Show when={revealed() && remaining() > 0}>
+                          <RevealCountdown seconds={remaining()} />
+                        </Show>
                       </Show>
                     </div>
                   </td>
