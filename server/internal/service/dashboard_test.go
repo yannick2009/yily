@@ -77,12 +77,22 @@ func Test_DashboardService_GetDashboard_Stats(t *testing.T) {
 		}))
 	}
 
+	// A revoked token must not be counted by the dashboard.
+	revokedAt := time.Now()
+	require.NoError(t, pats.Create(ctx, &model.PersonalAccessToken{
+		UserID:    user.ID,
+		Name:      "revoked",
+		Scope:     types.PATScopeRead,
+		TokenHash: "hash-revoked",
+		RevokedAt: &revokedAt,
+	}))
+
 	dash, err = svc.GetDashboard(ctx, user.ID)
 	require.NoError(t, err)
 	require.Equal(t, 2, dash.Stats.Projects)
 	require.Equal(t, 3, dash.Stats.Environments, "default p1 + staging + default p2")
 	require.Equal(t, 2, dash.Stats.Variables)
-	require.Equal(t, 3, dash.Stats.Tokens)
+	require.Equal(t, 3, dash.Stats.Tokens, "only non-revoked tokens are counted")
 }
 
 func Test_DashboardService_GetDashboard_RecentActivityCapped(t *testing.T) {
