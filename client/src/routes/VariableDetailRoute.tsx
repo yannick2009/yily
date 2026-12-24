@@ -9,6 +9,7 @@ import { createRevealController } from "../lib/reveal";
 import { normalizeVariableName } from "../lib/variable";
 import { formatDate } from "../lib/date";
 import { copyToClipboard } from "../lib/clipboard";
+import { toast } from "../lib/toast";
 import { Button, Card, Chip, Icon, Input, Textarea } from "../components/ui";
 import {
   CopyIdButton,
@@ -69,7 +70,7 @@ export function VariableDetailRoute() {
       setRevealedValue(value);
       reveal.show("current");
     } catch {
-      /* reveal failed; leave hidden */
+      toast.error(t("toast.revealFailed"));
     }
   };
 
@@ -79,10 +80,14 @@ export function VariableDetailRoute() {
       try {
         value = await variables.getValue(variableId());
       } catch {
+        toast.error(t("toast.copyFailed"));
         return;
       }
     }
-    if (!(await copyToClipboard(value))) return;
+    if (!(await copyToClipboard(value))) {
+      toast.error(t("toast.copyFailed"));
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -100,6 +105,7 @@ export function VariableDetailRoute() {
     setError(null);
     try {
       await variables.addVersion(variableId(), v);
+      toast.success(t("toast.versionCreated"));
       setValue("");
       setNewOpen(false);
       setRevealedValue(null);
@@ -153,6 +159,7 @@ export function VariableDetailRoute() {
     setError(null);
     try {
       await variables.clearValue(variableId());
+      toast.success(t("toast.valueCleared"));
       setClearOpen(false);
       setRevealedValue(null);
       reveal.hide("current");
@@ -169,6 +176,7 @@ export function VariableDetailRoute() {
     setError(null);
     try {
       await variables.setVersionActive(variableId(), versionId, active);
+      toast.success(t(active ? "toast.versionActivated" : "toast.versionDeactivated"));
       await refetchVersions();
     } catch (err) {
       setError(errorMessage(err));

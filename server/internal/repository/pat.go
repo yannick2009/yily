@@ -20,7 +20,7 @@ type PATRepository interface {
 	GetByTokenHash(ctx context.Context, tokenHash string) (*model.PersonalAccessToken, error)                                 // GetByTokenHash retrieves a PAT by its SHA-256 hash during Bearer authentication.
 	GetByID(ctx context.Context, id id.ID) (*model.PersonalAccessToken, error)                                                // GetByID retrieves a PAT by its ID.
 	GetAllByUserID(ctx context.Context, userID id.ID) ([]model.PersonalAccessToken, error)                                    // GetAllByUserID retrieves all PAT metadata belonging to a user.
-	CountByUserID(ctx context.Context, userID id.ID) (int64, error)                                                           // CountByUserID counts the PATs belonging to a user.
+	CountActiveByUserID(ctx context.Context, userID id.ID) (int64, error)                                                     // CountActiveByUserID counts the non-revoked PATs belonging to a user.
 	RevokeByID(ctx context.Context, id id.ID, userID id.ID, revokedAt time.Time) error                                        // RevokeByID marks a user's PAT as revoked by its ID.
 	Rotate(ctx context.Context, oldID id.ID, userID id.ID, revokedAt time.Time, replacement *model.PersonalAccessToken) error // Rotate atomically revokes the old PAT and persists its replacement so neither write is applied if the other fails.
 	TouchLastUsed(ctx context.Context, id id.ID, lastUsedAt time.Time) error                                                  // TouchLastUsed updates the LastUsedAt timestamp of a PAT after a successful authentication.
@@ -70,10 +70,10 @@ func (r *patRepository) GetAllByUserID(ctx context.Context, userID id.ID) ([]mod
 	return gorm.G[model.PersonalAccessToken](r.DB).Where("user_id = ?", userID).Order("created_at DESC").Find(ctx)
 }
 
-// CountByUserID counts the PATs belonging to a user.
-func (r *patRepository) CountByUserID(ctx context.Context, userID id.ID) (int64, error) {
+// CountActiveByUserID counts the non-revoked PATs belonging to a user.
+func (r *patRepository) CountActiveByUserID(ctx context.Context, userID id.ID) (int64, error) {
 	var count int64
-	if err := r.DB.WithContext(ctx).Model(&model.PersonalAccessToken{}).Where("user_id = ?", userID).Count(&count).Error; err != nil {
+	if err := r.DB.WithContext(ctx).Model(&model.PersonalAccessToken{}).Where("user_id = ? AND revoked_at IS NULL", userID).Count(&count).Error; err != nil {
 		return 0, err
 	}
 	return count, nil

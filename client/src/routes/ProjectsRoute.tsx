@@ -4,6 +4,7 @@ import { useNavigate } from "@solidjs/router";
 import { projects } from "../api";
 import { plural, t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { toast } from "../lib/toast";
 import { isInitialLoading } from "../lib/resources";
 import { Button, Card, Icon, Input } from "../components/ui";
 import {
@@ -48,6 +49,7 @@ export function ProjectsRoute() {
     setBusy(true);
     try {
       await projects.create({ name: n });
+      toast.success(t("toast.projectCreated"));
       setName("");
       setCreateOpen(false);
       await refetch();
@@ -66,6 +68,7 @@ export function ProjectsRoute() {
     setError(null);
     try {
       await projects.remove(d.id);
+      toast.success(t("toast.projectDeleted"));
       setDeleting(null);
       await refetch();
     } catch (err) {
@@ -131,11 +134,11 @@ export function ProjectsRoute() {
                           <CopyIdButton
                             id={project.id}
                             name={project.name}
-                            class="text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100"
+                            class="text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                           />
                           <button
                             type="button"
-                            class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-danger-subtle hover:text-danger focus-visible:opacity-100 group-hover:opacity-100"
+                            class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-danger-subtle hover:text-danger focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                             onClick={(e) => {
                               e.stopPropagation();
                               setDeleting({ id: project.id, name: project.name });

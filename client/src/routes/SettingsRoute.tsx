@@ -3,8 +3,10 @@ import { createResource, createSignal, For, Show } from "solid-js";
 import { projects } from "../api";
 import { Button, Icon, Input } from "../components/ui";
 import { Dialog } from "../components/shared";
+import { ThemePicker } from "../components/settings/ThemePicker";
 import { LANGUAGES, applyLang, lang, t, type LangCode } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { toast } from "../lib/toast";
 import { formatVersion, isDevVersion } from "../lib/version";
 import { openUpdateDialog, serverVersion, updateInfo } from "../store";
 
@@ -38,6 +40,7 @@ export function SettingsRoute() {
     setError(null);
     try {
       await projects.clear();
+      toast.success(t("toast.allDeleted"));
       closeClearAll();
       await refetch();
     } catch (err) {
@@ -60,6 +63,13 @@ export function SettingsRoute() {
         >
           <For each={LANGUAGES}>{(l) => <option value={l.code}>{l.native}</option>}</For>
         </select>
+      </section>
+
+      <section class="rounded-xl border border-line bg-surface p-4">
+        <h2 class="text-sm font-semibold text-ink">{t("nav.theme")}</h2>
+        <div class="mt-3">
+          <ThemePicker />
+        </div>
       </section>
 
       <section class="rounded-xl border border-line bg-surface p-4">

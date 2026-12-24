@@ -2,6 +2,7 @@
 // The button stops click propagation so it never triggers a parent row/card navigation.
 import { createSignal, onCleanup } from "solid-js";
 import { copyToClipboard } from "../../lib/clipboard";
+import { toast } from "../../lib/toast";
 import { t } from "../../lib/i18n";
 import { Icon } from "../ui";
 
@@ -13,7 +14,10 @@ export function CopyIdButton(props: { id: string; name: string; size?: number; c
   const onClick = async (e: MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    if (!(await copyToClipboard(props.id))) return;
+    if (!(await copyToClipboard(props.id))) {
+      toast.error(t("toast.copyFailed"));
+      return;
+    }
     setCopied(true);
     clearTimeout(timer);
     timer = setTimeout(() => setCopied(false), 1500);

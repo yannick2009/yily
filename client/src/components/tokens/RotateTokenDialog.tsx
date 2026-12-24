@@ -3,6 +3,7 @@ import { createEffect, createSignal, Show } from "solid-js";
 import { tokens } from "../../api";
 import { t } from "../../lib/i18n";
 import { copyToClipboard } from "../../lib/clipboard";
+import { toast } from "../../lib/toast";
 import type { Token } from "../../types";
 import { Button, Icon } from "../ui";
 import { Dialog, Field } from "../shared";
@@ -53,7 +54,11 @@ export function RotateTokenDialog(props: {
   const copy = async () => {
     const s = rotated();
     if (!s) return;
-    if (await copyToClipboard(s)) setCopied(true);
+    if (await copyToClipboard(s)) {
+      setCopied(true);
+    } else {
+      toast.error(t("toast.copyFailed"));
+    }
   };
 
   return (

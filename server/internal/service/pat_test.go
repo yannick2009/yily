@@ -165,7 +165,7 @@ func Test_PATService_Create_UnknownUser(t *testing.T) {
 	_, _, err := e.svc.Create(ctx, unknown, "tok", types.PATScopeRead, 0)
 	require.ErrorIs(t, err, repository.ErrUserNotFound)
 
-	count, err := e.pats.CountByUserID(ctx, unknown)
+	count, err := e.pats.CountActiveByUserID(ctx, unknown)
 	require.NoError(t, err)
 	require.Zero(t, count, "an unknown user must leave no PAT row")
 }

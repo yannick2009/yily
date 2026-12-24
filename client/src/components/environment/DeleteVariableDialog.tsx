@@ -3,6 +3,7 @@ import { createEffect, createSignal, Show } from "solid-js";
 import { variables } from "../../api";
 import { t } from "../../lib/i18n";
 import { errorMessage } from "../../lib/errors";
+import { toast } from "../../lib/toast";
 import { Button } from "../ui";
 import { ConfirmWordField, Dialog } from "../shared";
 
@@ -33,6 +34,7 @@ export function DeleteVariableDialog(props: {
     setError(null);
     try {
       await variables.remove(d.id);
+      toast.success(t("toast.variableDeleted"));
       await props.onDeleted();
       props.onClose();
     } catch (err) {

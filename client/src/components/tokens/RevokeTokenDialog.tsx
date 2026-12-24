@@ -3,6 +3,7 @@ import { createEffect, createSignal, Show } from "solid-js";
 import { tokens } from "../../api";
 import { t } from "../../lib/i18n";
 import { errorMessage } from "../../lib/errors";
+import { toast } from "../../lib/toast";
 import type { Token } from "../../types";
 import { Button } from "../ui";
 import { Dialog } from "../shared";
@@ -26,6 +27,7 @@ export function RevokeTokenDialog(props: {
     setError(null);
     try {
       await tokens.revoke(target.id);
+      toast.success(t("toast.tokenRevoked"));
       await props.onRevoked();
       props.onClose();
     } catch (err) {

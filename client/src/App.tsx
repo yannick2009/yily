@@ -4,6 +4,7 @@ import { createResource, Show } from "solid-js";
 import { Navigate, Route, Router, type RouteSectionProps } from "@solidjs/router";
 import { AppShell } from "./layouts/AppShell";
 import { Spinner } from "./components/ui";
+import { Toaster } from "./components/shared";
 import { isInitialLoading } from "./lib/resources";
 import { AuditRoute } from "./routes/AuditRoute";
 import { DashboardRoute } from "./routes/DashboardRoute";
@@ -94,6 +95,7 @@ export default function App() {
           />
         </Route>
       </Router>
+      <Toaster />
     </Show>
   );
 }

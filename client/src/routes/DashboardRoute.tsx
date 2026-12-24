@@ -63,9 +63,14 @@ export function DashboardRoute() {
 
         <div class="mt-8 grid gap-6 lg:grid-cols-3">
           <section class="lg:col-span-2">
-            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-ink-faint">
-              {t("dashboard.recentActivity")}
-            </h2>
+            <div class="mb-3 flex items-center justify-between">
+              <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-faint">
+                {t("dashboard.recentActivity")}
+              </h2>
+              <A href="/audit" class="text-xs text-brand hover:underline">
+                {t("dashboard.viewAll")}
+              </A>
+            </div>
             <Card class="divide-y divide-line">
               <Show
                 when={recentActivity().length > 0}

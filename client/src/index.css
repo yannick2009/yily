@@ -202,3 +202,25 @@ button:not(:disabled),
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 18%, transparent);
   outline: none;
 }
+
+/* Toast entrance animation; disabled for users who prefer reduced motion. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-item {
+  animation: toast-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-item {
+    animation: none;
+  }
+}

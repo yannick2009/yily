@@ -43,7 +43,7 @@ export function VariablesTable(props: {
               const variableTags = () => v.tags ?? [];
 
               return (
-                <tr class="border-t border-line first:border-t-0">
+                <tr class="group border-t border-line first:border-t-0">
                   <td class="py-3 pl-4 pr-4 align-top">
                     <div class="flex items-center gap-2">
                       <A
@@ -71,26 +71,25 @@ export function VariablesTable(props: {
                   </td>
                   <td class="py-3 pr-4 align-top">
                     <div class="flex items-center gap-2">
-                      <Show when={!v.active}>
-                        <Chip variant="warning" class="shrink-0">
-                          {t("variable.needsValue")}
-                        </Chip>
-                      </Show>
-                      <code
-                        class={[
-                          "min-w-0 flex-1 truncate font-mono text-sm",
-                          v.active ? "text-ink-muted" : "text-ink-faint",
-                        ].join(" ")}
-                        title={revealed() ? currentValue() || undefined : undefined}
+                      <Show
+                        when={v.active}
+                        fallback={
+                          <Chip variant="warning" class="shrink-0">
+                            {t("variable.needsValue")}
+                          </Chip>
+                        }
                       >
-                        {!v.active
-                          ? "– – – – –"
-                          : revealed()
+                        <code
+                          class="min-w-0 flex-1 truncate font-mono text-sm text-ink-muted"
+                          title={revealed() ? currentValue() || undefined : undefined}
+                        >
+                          {revealed()
                             ? truncateMiddle(currentValue() || t("env.noValue"))
                             : "••••••••••"}
-                      </code>
-                      <Show when={revealed() && remaining() > 0}>
-                        <RevealCountdown seconds={remaining()} />
+                        </code>
+                        <Show when={revealed() && remaining() > 0}>
+                          <RevealCountdown seconds={remaining()} />
+                        </Show>
                       </Show>
                     </div>
                   </td>
@@ -104,10 +103,15 @@ export function VariablesTable(props: {
                         onClick={() => props.onToggleReveal(v.id)}
                         disabled={!v.active}
                         class={[
-                          "rounded-md p-1.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent",
+                          "rounded-md p-1.5 transition-opacity disabled:cursor-not-allowed disabled:hover:bg-transparent",
                           revealed()
                             ? "bg-brand-subtle text-brand hover:text-brand-hover"
                             : "text-ink-muted hover:bg-surface-2 hover:text-ink disabled:hover:text-ink-muted",
+                          revealed()
+                            ? "opacity-100"
+                            : v.active
+                              ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+                              : "opacity-0 group-hover:opacity-40 focus-visible:opacity-40 pointer-coarse:opacity-40",
                         ].join(" ")}
                         aria-label={
                           revealed()
@@ -122,7 +126,12 @@ export function VariablesTable(props: {
                         type="button"
                         onClick={() => props.onCopy(v.id)}
                         disabled={!v.active}
-                        class="rounded-md p-1.5 text-ink-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink-muted"
+                        class={[
+                          "rounded-md p-1.5 text-ink-muted transition-opacity hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-ink-muted",
+                          v.active
+                            ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+                            : "opacity-0 group-hover:opacity-40 focus-visible:opacity-40 pointer-coarse:opacity-40",
+                        ].join(" ")}
                         aria-label={t("env.copyAria", { name: v.name })}
                         title={!v.active ? t("variable.needsValue") : undefined}
                       >
@@ -131,7 +140,7 @@ export function VariablesTable(props: {
                       <button
                         type="button"
                         onClick={() => props.onDelete({ id: v.id, name: v.name })}
-                        class="rounded-md p-1.5 text-ink-muted hover:bg-danger-subtle hover:text-danger"
+                        class="rounded-md p-1.5 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 hover:bg-danger-subtle hover:text-danger"
                         aria-label={t("common.deleteAria", { name: v.name })}
                       >
                         <Icon name="trash" size={15} />

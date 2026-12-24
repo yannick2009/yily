@@ -4,6 +4,7 @@ import { createEffect, createSignal, For, Show } from "solid-js";
 import { variables } from "../../api";
 import { t } from "../../lib/i18n";
 import { errorMessage } from "../../lib/errors";
+import { toast } from "../../lib/toast";
 import { Button } from "../ui";
 import { Dialog } from "../shared";
 import type { Tag, Variable } from "../../types";
@@ -35,6 +36,7 @@ export function EditVariableTagsDialog(props: {
     setError(null);
     try {
       await variables.setTags(d.id, selectedTagIds());
+      toast.success(t("toast.tagsSaved"));
       props.onClose();
       await props.onSaved();
     } catch (err) {

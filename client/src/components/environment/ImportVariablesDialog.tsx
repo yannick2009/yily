@@ -3,6 +3,7 @@ import { createEffect, createSignal, Show } from "solid-js";
 import { environments } from "../../api";
 import { t } from "../../lib/i18n";
 import { errorMessage } from "../../lib/errors";
+import { toast } from "../../lib/toast";
 import { Button, Icon } from "../ui";
 import { Dialog } from "../shared";
 
@@ -39,6 +40,7 @@ export function ImportVariablesDialog(props: {
     setError(null);
     try {
       await environments.importFile(props.envId, file);
+      toast.success(t("toast.imported"));
       await props.onImported();
       props.onClose();
     } catch (err) {

@@ -56,7 +56,7 @@ func (s *dashboardService) GetDashboard(ctx context.Context, userID id.ID) (*Das
 		return nil, err
 	}
 
-	tokenCount, err := s.patRepository.CountByUserID(ctx, userID)
+	tokenCount, err := s.patRepository.CountActiveByUserID(ctx, userID)
 	if err != nil {
 		return nil, err
 	}
