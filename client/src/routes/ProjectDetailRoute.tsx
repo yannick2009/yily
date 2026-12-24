@@ -351,11 +351,11 @@ export function ProjectDetailRoute() {
                               <CopyIdButton
                                 id={env.id}
                                 name={env.name}
-                                class="text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100"
+                                class="text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                               />
                               <button
                                 type="button"
-                                class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100"
+                                class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-brand-subtle hover:text-brand focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   openClone({ id: env.id, name: env.name });
@@ -369,7 +369,7 @@ export function ProjectDetailRoute() {
                               </button>
                               <button
                                 type="button"
-                                class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-danger-subtle hover:text-danger focus-visible:opacity-100 group-hover:opacity-100"
+                                class="rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity hover:bg-danger-subtle hover:text-danger focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setDeletingEnv({

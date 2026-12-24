@@ -328,12 +328,14 @@ export function EnvironmentRoute() {
               </Show>
             </div>
             <div class="flex gap-2">
-              <Button variant="secondary" icon="upload" onClick={() => setImportOpen(true)}>
-                {t("env.import")}
-              </Button>
-              <Button variant="secondary" icon="download" onClick={() => setExportOpen(true)}>
-                {t("env.export")}
-              </Button>
+              <div class="hidden gap-2 sm:flex">
+                <Button variant="secondary" icon="upload" onClick={() => setImportOpen(true)}>
+                  {t("env.import")}
+                </Button>
+                <Button variant="secondary" icon="download" onClick={() => setExportOpen(true)}>
+                  {t("env.export")}
+                </Button>
+              </div>
               <Button icon="plus" onClick={() => setCreateOpen(true)}>
                 {t("env.newVariable")}
               </Button>

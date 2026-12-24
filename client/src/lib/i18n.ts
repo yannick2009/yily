@@ -91,6 +91,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "Settings",
     "nav.theme": "Theme",
     "nav.signOut": "Sign out",
+    "nav.menu": "Menu",
     // dashboard
     "dashboard.title": "Dashboard",
     "dashboard.subtitle": "A quick overview of your secrets.",
@@ -560,6 +561,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "Paramètres",
     "nav.theme": "Thème",
     "nav.signOut": "Se déconnecter",
+    "nav.menu": "Menu",
     // dashboard
     "dashboard.title": "Tableau de bord",
     "dashboard.subtitle": "Un aperçu rapide de vos secrets.",
@@ -1034,6 +1036,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "Configuración",
     "nav.theme": "Tema",
     "nav.signOut": "Cerrar sesión",
+    "nav.menu": "Menú",
     // dashboard
     "dashboard.title": "Panel",
     "dashboard.subtitle": "Un resumen rápido de tus secretos.",
@@ -1504,6 +1507,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "Einstellungen",
     "nav.theme": "Design",
     "nav.signOut": "Abmelden",
+    "nav.menu": "Menü",
     // dashboard
     "dashboard.title": "Übersicht",
     "dashboard.subtitle": "Ein schneller Überblick über deine Geheimnisse.",
@@ -1980,6 +1984,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "Impostazioni",
     "nav.theme": "Tema",
     "nav.signOut": "Esci",
+    "nav.menu": "Menu",
     // dashboard
     "dashboard.title": "Panoramica",
     "dashboard.subtitle": "Una rapida panoramica dei tuoi segreti.",
@@ -2452,6 +2457,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "Configurações",
     "nav.theme": "Tema",
     "nav.signOut": "Sair",
+    "nav.menu": "Menu",
     // dashboard
     "dashboard.title": "Painel",
     "dashboard.subtitle": "Uma visão rápida dos seus segredos.",
@@ -2918,6 +2924,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "Настройки",
     "nav.theme": "Тема",
     "nav.signOut": "Выйти",
+    "nav.menu": "Меню",
     // dashboard
     "dashboard.title": "Панель",
     "dashboard.subtitle": "Краткий обзор ваших секретов.",
@@ -3390,6 +3397,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "设置",
     "nav.theme": "主题",
     "nav.signOut": "退出登录",
+    "nav.menu": "菜单",
     // dashboard
     "dashboard.title": "仪表盘",
     "dashboard.subtitle": "快速概览您的密钥。",
@@ -3839,6 +3847,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "設定",
     "nav.theme": "テーマ",
     "nav.signOut": "サインアウト",
+    "nav.menu": "メニュー",
     // dashboard
     "dashboard.title": "ダッシュボード",
     "dashboard.subtitle": "シークレットの概要です。",
@@ -4307,6 +4316,7 @@ const messages: Record<LangCode, Messages> = {
     "nav.settings": "설정",
     "nav.theme": "테마",
     "nav.signOut": "로그아웃",
+    "nav.menu": "메뉴",
     // dashboard
     "dashboard.title": "대시보드",
     "dashboard.subtitle": "시크릿을 한눈에 확인하세요.",

@@ -110,8 +110,8 @@ export function VariablesTable(props: {
                           revealed()
                             ? "opacity-100"
                             : v.active
-                              ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-                              : "opacity-0 group-hover:opacity-40 focus-visible:opacity-40",
+                              ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+                              : "opacity-0 group-hover:opacity-40 focus-visible:opacity-40 pointer-coarse:opacity-40",
                         ].join(" ")}
                         aria-label={
                           revealed()
@@ -129,8 +129,8 @@ export function VariablesTable(props: {
                         class={[
                           "rounded-md p-1.5 text-ink-muted transition-opacity hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-ink-muted",
                           v.active
-                            ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-                            : "opacity-0 group-hover:opacity-40 focus-visible:opacity-40",
+                            ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+                            : "opacity-0 group-hover:opacity-40 focus-visible:opacity-40 pointer-coarse:opacity-40",
                         ].join(" ")}
                         aria-label={t("env.copyAria", { name: v.name })}
                         title={!v.active ? t("variable.needsValue") : undefined}
@@ -140,7 +140,7 @@ export function VariablesTable(props: {
                       <button
                         type="button"
                         onClick={() => props.onDelete({ id: v.id, name: v.name })}
-                        class="rounded-md p-1.5 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:bg-danger-subtle hover:text-danger"
+                        class="rounded-md p-1.5 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 hover:bg-danger-subtle hover:text-danger"
                         aria-label={t("common.deleteAria", { name: v.name })}
                       >
                         <Icon name="trash" size={15} />
