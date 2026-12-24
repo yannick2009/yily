@@ -4,6 +4,7 @@ import { tokens } from "../../api";
 import { t } from "../../lib/i18n";
 import { errorMessage } from "../../lib/errors";
 import { copyToClipboard } from "../../lib/clipboard";
+import { toast } from "../../lib/toast";
 import type { TokenScope } from "../../types";
 import { Button, Icon, Input } from "../ui";
 import { Dialog, Field } from "../shared";
@@ -70,7 +71,11 @@ export function CreateTokenDialog(props: {
   const copy = async () => {
     const s = created();
     if (!s) return;
-    if (await copyToClipboard(s)) setCopied(true);
+    if (await copyToClipboard(s)) {
+      setCopied(true);
+    } else {
+      toast.error(t("toast.copyFailed"));
+    }
   };
 
   return (

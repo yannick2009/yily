@@ -3,6 +3,7 @@ import { createSignal, Show } from "solid-js";
 import { variables } from "../../api";
 import { t } from "../../lib/i18n";
 import { errorMessage } from "../../lib/errors";
+import { toast } from "../../lib/toast";
 import { normalizeVariableName } from "../../lib/variable";
 import { Button, Input, Textarea } from "../ui";
 import { Dialog, Field, ValueGenerator } from "../shared";
@@ -33,6 +34,7 @@ export function CreateVariableDialog(props: {
     setError(null);
     try {
       await variables.create(props.envId, { name: n, value: value() });
+      toast.success(t("toast.variableCreated"));
       setName("");
       setValue("");
       await props.onCreated();

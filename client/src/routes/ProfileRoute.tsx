@@ -6,6 +6,7 @@ import type { TOTPSetup } from "../types";
 import { Button, Chip, Icon, Input } from "../components/ui";
 import { CodeInput, Dialog, Field } from "../components/shared";
 import { copyToClipboard } from "../lib/clipboard";
+import { toast } from "../lib/toast";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
 import { isStrongPassword } from "../lib/password";
@@ -243,6 +244,8 @@ export function ProfileRoute() {
     if (await copyToClipboard(current.secret)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
+    } else {
+      toast.error(t("toast.copyFailed"));
     }
   };
 

@@ -4,6 +4,7 @@ import { useNavigate } from "@solidjs/router";
 import { projects } from "../api";
 import { plural, t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { toast } from "../lib/toast";
 import { isInitialLoading } from "../lib/resources";
 import { Button, Card, Icon, Input } from "../components/ui";
 import {
@@ -48,6 +49,7 @@ export function ProjectsRoute() {
     setBusy(true);
     try {
       await projects.create({ name: n });
+      toast.success(t("toast.projectCreated"));
       setName("");
       setCreateOpen(false);
       await refetch();
@@ -66,6 +68,7 @@ export function ProjectsRoute() {
     setError(null);
     try {
       await projects.remove(d.id);
+      toast.success(t("toast.projectDeleted"));
       setDeleting(null);
       await refetch();
     } catch (err) {

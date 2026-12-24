@@ -6,6 +6,7 @@ import { Dialog } from "../components/shared";
 import { ThemePicker } from "../components/settings/ThemePicker";
 import { LANGUAGES, applyLang, lang, t, type LangCode } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { toast } from "../lib/toast";
 import { formatVersion, isDevVersion } from "../lib/version";
 import { openUpdateDialog, serverVersion, updateInfo } from "../store";
 
@@ -39,6 +40,7 @@ export function SettingsRoute() {
     setError(null);
     try {
       await projects.clear();
+      toast.success(t("toast.allDeleted"));
       closeClearAll();
       await refetch();
     } catch (err) {

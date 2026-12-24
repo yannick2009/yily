@@ -5,6 +5,7 @@ import { A, useNavigate, useParams } from "@solidjs/router";
 import { environments, projects, tags, variables } from "../api";
 import { t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { toast } from "../lib/toast";
 import { isInitialLoading } from "../lib/resources";
 import { createRevealController } from "../lib/reveal";
 import { copyToClipboard } from "../lib/clipboard";
@@ -101,7 +102,7 @@ export function EnvironmentRoute() {
       setRevealedValues((prev) => ({ ...prev, [id]: value }));
       reveal.show(id);
     } catch {
-      /* reveal failed; leave hidden */
+      toast.error(t("toast.revealFailed"));
     }
   };
 
@@ -111,10 +112,14 @@ export function EnvironmentRoute() {
       try {
         value = await variables.getValue(id);
       } catch {
+        toast.error(t("toast.copyFailed"));
         return;
       }
     }
-    if (!(await copyToClipboard(value))) return;
+    if (!(await copyToClipboard(value))) {
+      toast.error(t("toast.copyFailed"));
+      return;
+    }
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1500);
   };
@@ -153,6 +158,7 @@ export function EnvironmentRoute() {
     setDeleteError(null);
     try {
       await environments.remove(envId());
+      toast.success(t("toast.environmentDeleted"));
       navigate(`/projects/${projectId()}`);
     } catch (err) {
       setDeleteError(errorMessage(err));

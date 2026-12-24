@@ -4,6 +4,7 @@ import { A, useNavigate, useParams } from "@solidjs/router";
 import { environments, projects, tags } from "../api";
 import { plural, t } from "../lib/i18n";
 import { errorMessage } from "../lib/errors";
+import { toast } from "../lib/toast";
 import { isInitialLoading } from "../lib/resources";
 import { Button, Chip, Icon, Input, Textarea } from "../components/ui";
 import {
@@ -76,6 +77,7 @@ export function ProjectDetailRoute() {
         name: n,
         description: envDesc().trim(),
       });
+      toast.success(t("toast.environmentCreated"));
       setEnvName("");
       setEnvDesc("");
       setEnvOpen(false);
@@ -103,6 +105,7 @@ export function ProjectDetailRoute() {
     setTagBusy(true);
     try {
       await tags.create(projectId(), names);
+      toast.success(t("toast.tagCreated"));
       await refetchTags();
       setTagName("");
       setTagOpen(false);
@@ -134,6 +137,7 @@ export function ProjectDetailRoute() {
     setCloneBusy(true);
     try {
       await environments.clone(source.id, { name, copy_tags: cloneCopyTags() });
+      toast.success(t("toast.environmentDuplicated"));
       setCloning(null);
       await refetchEnvs();
     } catch (err) {
@@ -169,6 +173,7 @@ export function ProjectDetailRoute() {
     setDeleteBusy(true);
     try {
       await environments.remove(d.id);
+      toast.success(t("toast.environmentDeleted"));
       setDeletingEnv(null);
       await refetchEnvs();
     } catch (err) {
@@ -184,6 +189,7 @@ export function ProjectDetailRoute() {
     setDeleteBusy(true);
     try {
       await tags.remove(projectId(), d.id);
+      toast.success(t("toast.tagDeleted"));
       setDeletingTag(null);
       await refetchTags();
     } catch (err) {
@@ -215,6 +221,7 @@ export function ProjectDetailRoute() {
     setError(null);
     try {
       await projects.remove(projectId());
+      toast.success(t("toast.projectDeleted"));
       navigate("/projects");
     } catch (err) {
       setError(errorMessage(err));

@@ -3,6 +3,7 @@ import { createSignal, For, Show } from "solid-js";
 import { environments } from "../../api";
 import { t } from "../../lib/i18n";
 import { errorMessage } from "../../lib/errors";
+import { toast } from "../../lib/toast";
 import { downloadBlob } from "../../lib/download";
 import { Icon } from "../ui";
 import { Dialog } from "../shared";
@@ -33,6 +34,7 @@ export function ExportVariablesDialog(props: {
     try {
       const { blob, filename } = await environments.exportFile(props.envId, format.id);
       downloadBlob(blob, filename);
+      toast.success(t("toast.exported"));
       props.onClose();
     } catch (err) {
       setError(errorMessage(err));
