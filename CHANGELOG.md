@@ -5,7 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-25
+
+### Added
+
+- Toast notifications across the web UI: creating, deleting, importing and exporting resources now show a brief confirmation toast, and failed copy or reveal operations surface an error toast instead of failing silently.
+
+### Changed
+
+- The sidebar collapses into a hamburger drawer on small screens, and the import/export buttons are hidden there, making the app usable on phones.
+- Table and card action buttons reveal on hover on desktop and stay visible on touch devices, where there is no hover.
+- The revealed-value countdown pill turns red during its final five seconds before the value re-hides.
+- The dashboard "tokens" stat now counts only active (non-revoked) personal access tokens, matching the tokens page which hides revoked tokens by default.
 
 ## [1.0.0-rc.1] - 2026-12-13
 

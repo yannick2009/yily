@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://github.com/yannick2009/yily/pkgs/container/yily"><img src="https://img.shields.io/badge/docker-ghcr.io%2Fyannick2009%2Fyily-2496ED" alt="Docker image"></a>
   <a href="https://github.com/yannick2009/yily/stargazers"><img src="https://img.shields.io/github/stars/yannick2009/yily?color=8338EC" alt="GitHub stars"></a>
-  <a href="https://github.com/yannick2009/yily/releases"><img src="https://img.shields.io/badge/status-beta-8338EC" alt="Status"></a>
+  <a href="https://github.com/yannick2009/yily/releases"><img src="https://img.shields.io/badge/status-stable-8338EC" alt="Status"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-8338EC" alt="Contributions welcome"></a>
 </p>
 
@@ -74,7 +74,7 @@ docker run -d \
   -p 52015:52015 \
   -v yily-data:/data \
   --env-file yily.env \
-  ghcr.io/yannick2009/yily:1.0.0-rc.1
+  ghcr.io/yannick2009/yily:1.0.0
 ```
 
 The server listens on port `52015` and serves the web interface at `http://localhost:52015`. Its SQLite database lives in the `yily-data` volume under `/data/instance`. On first launch, open the web interface and complete setup using the `YILY_SETUP_TOKEN` from `yily.env`. Keep both the volume and `yily.env` safe.
@@ -84,7 +84,7 @@ With Docker Compose:
 ```yaml
 services:
   yily:
-    image: ghcr.io/yannick2009/yily:1.0.0-rc.1
+    image: ghcr.io/yannick2009/yily:1.0.0
     container_name: yily
     restart: unless-stopped
     ports:
@@ -102,19 +102,19 @@ volumes:
 docker compose up -d
 ```
 
-> The image is currently `linux/amd64` only. On ARM hosts, add `--platform linux/amd64` to `docker run` (or `platform: linux/amd64` to the Compose service); Docker will use emulation. The `latest` tag is only published for stable releases, so pin `1.0.0-rc.1` until a stable version exists.
+> The image is currently `linux/amd64` only. On ARM hosts, add `--platform linux/amd64` to `docker run` (or `platform: linux/amd64` to the Compose service); Docker will use emulation. The `latest` tag points to the latest stable release, so pin `1.0.0` to stay on this exact version.
 
 ### Server binary (Linux)
 
 Docker is the recommended way to run the server. If Docker is not available, the release also ships a `linux/amd64` archive containing the `yily` binary and the `dist/` web client. The `dist/` directory must stay next to the binary.
 
 ```bash
-curl -fsSLO https://github.com/yannick2009/yily/releases/download/v1.0.0-rc.1/yily_1.0.0-rc.1_linux_amd64.tar.gz
-curl -fsSLO https://github.com/yannick2009/yily/releases/download/v1.0.0-rc.1/checksums.txt
+curl -fsSLO https://github.com/yannick2009/yily/releases/download/v1.0.0/yily_1.0.0_linux_amd64.tar.gz
+curl -fsSLO https://github.com/yannick2009/yily/releases/download/v1.0.0/checksums.txt
 sha256sum -c checksums.txt --ignore-missing
 
-tar -xzf yily_1.0.0-rc.1_linux_amd64.tar.gz
-cd yily_1.0.0-rc.1_linux_amd64
+tar -xzf yily_1.0.0_linux_amd64.tar.gz
+cd yily_1.0.0_linux_amd64
 chmod -R u+w dist  # the web client is read-only in the archive
 ```
 
@@ -144,24 +144,22 @@ The server listens on `http://localhost:52015`. Its SQLite database is created i
 Install `yily-cli` from the latest GitHub release on Linux or macOS:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/yannick2009/yily/main/scripts/install.sh | bash -s -- --pre-release
+curl -fsSL https://raw.githubusercontent.com/yannick2009/yily/main/scripts/install.sh | bash -s
 ```
-
-> There is no stable release yet, so `--pre-release` is required. Once a stable version exists, omit it to install the latest stable release.
 
 The binary is installed in `~/.local/bin`. Run the script as your user (it refuses to run as root). When `~/.local/bin` is not in your `PATH`, the script prints the line to add; pass `--update-path` to update `~/.bashrc` and `~/.zshrc` automatically.
 
 | Option | Description |
 |--------|-------------|
-| `--version <v>` | Install a specific version (e.g. `1.0.0-rc.1`). |
+| `--version <v>` | Install a specific version (e.g. `1.0.0`). |
 | `--pre-release` | Include prereleases when resolving the latest version. |
 | `--update-path` | Add `~/.local/bin` to `PATH` in `~/.bashrc` and `~/.zshrc`. |
 
 The CLI can also update or remove itself:
 
 ```bash
-yily-cli upgrade --pre-release      # upgrade to the latest release (prereleases included)
-yily-cli upgrade --version 1.0.0-rc.1
+yily-cli upgrade                  # upgrade to the latest stable release
+yily-cli upgrade --version 1.0.0
 yily-cli uninstall                  # remove the binary (asks for confirmation)
 yily-cli uninstall --yes --purge    # also remove the saved login configuration
 ```
@@ -173,7 +171,7 @@ To review the script before running it:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/yannick2009/yily/main/scripts/install.sh -o install.sh
 less install.sh
-bash install.sh --pre-release
+bash install.sh
 ```
 
 ## Backup, restore and upgrade
